@@ -4,6 +4,70 @@ function round2(value) {
   return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
+// === CALC_ENGINE_START (canonical VAT/TDS bill engine — keep in sync with index.html and mobile.html) ===
+// Bangladesh government-bill model:
+//   price P = contracted amount, VAT-exclusive;
+//   VAT = vatRate% x P   (statutory VAT, charged on the price)
+//   TDS = taxRate% x P   (income tax deducted at source, withheld from the price)
+//   invoice total (gross) = P + VAT
+//   total deduction       = VAT + TDS   (both remitted to NBR)
+//   payable to the party  = P - TDS     = gross - total deduction
+// - gross / category modes: input bill = price -> build the invoice
+// - vendor mode: input bill = VAT-inclusive invoice total -> price = bill / (1 + VAT%)
+// Money is rounded half-up to 2 decimals; vendor mode reconciles exactly so
+// price + VAT === invoice total and payable + total deduction === gross.
+function calcRound2(value) {
+  return Math.round((value + Number.EPSILON) * 100) / 100;
+}
+
+export function computeBillCalculation(input) {
+  const mode = ["gross", "vendor", "category"].includes(input?.mode) ? input.mode : "gross";
+  const bill = calcRound2(Number(input?.bill));
+  const vatRate = calcRound2(Number(input?.vatRate));
+  const taxRate = calcRound2(Number(input?.taxRate));
+
+  if (!Number.isFinite(bill) || bill <= 0) return null;
+  if (!Number.isFinite(vatRate) || vatRate < 0 || vatRate > 100) return null;
+  if (!Number.isFinite(taxRate) || taxRate < 0 || taxRate > 100) return null;
+
+  let price;
+  let vatAmount;
+  let taxAmount;
+  let grossAmount;
+
+  if (mode === "vendor") {
+    // The vendor bill already includes VAT; income tax is withheld from the price.
+    price = calcRound2(bill / (1 + vatRate / 100));
+    vatAmount = calcRound2(bill - price); // exact: price + VAT === bill
+    taxAmount = calcRound2(price * taxRate / 100);
+    grossAmount = bill;
+  } else {
+    price = bill;
+    vatAmount = calcRound2(price * vatRate / 100);
+    taxAmount = calcRound2(price * taxRate / 100);
+    grossAmount = calcRound2(price + vatAmount);
+  }
+
+  const totalDeduction = calcRound2(vatAmount + taxAmount);
+  const payableAmount = calcRound2(price - taxAmount);
+
+  return {
+    mode,
+    bill,
+    vatRate,
+    taxRate,
+    price,
+    vatAmount,
+    taxAmount,
+    totalDeduction,
+    grossAmount,
+    payableAmount,
+    categoryName: input?.categoryName || "",
+    calculatedAt: new Date().toISOString()
+  };
+}
+// === CALC_ENGINE_END ===
+
 export function validateCalculationPayload(payload) {
   if (!payload || typeof payload !== "object") {
     return { ok: false, error: "Invalid payload" };
@@ -52,37 +116,7 @@ export function validateCalculationPayload(payload) {
 }
 
 export function calculate(payload) {
-  const totalRate = payload.vatRate + payload.taxRate;
-
-  let payableAmount;
-  let grossAmount;
-
-  if (payload.mode === "vendor") {
-    payableAmount = round2(payload.bill / (1 + totalRate / 100));
-    grossAmount = round2(payload.bill);
-  } else {
-    payableAmount = round2(payload.bill);
-  }
-
-  const vatAmount = round2(payableAmount * payload.vatRate / 100);
-  const taxAmount = round2(payableAmount * payload.taxRate / 100);
-  const totalDeduction = round2(vatAmount + taxAmount);
-
-  if (payload.mode !== "vendor") {
-    grossAmount = round2(payableAmount + totalDeduction);
-  }
-
-  return {
-    mode: payload.mode,
-    bill: payload.bill,
-    vatRate: payload.vatRate,
-    taxRate: payload.taxRate,
-    vatAmount,
-    taxAmount,
-    totalDeduction,
-    payableAmount,
-    grossAmount,
-    categoryCode: payload.categoryCode,
-    calculatedAt: new Date().toISOString()
-  };
+  const result = computeBillCalculation(payload);
+  if (!result) return null;
+  return { ...result, categoryCode: payload.categoryCode || null };
 }

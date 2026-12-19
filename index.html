@@ -1353,8 +1353,8 @@
         statusHistorySaveFailed: "Could not save history to local storage.",
         statusHistoryLoadFailed: "Could not read history from local storage.",
         categoryPlaceholder: "Select category",
-        modeGrossDesc: "Calculate gross-up values from bill amount and entered VAT and tax rates.",
-        modeVendorDesc: "Reverse-extract deductions from vendor bill values to determine the payable amount.",
+        modeGrossDesc: "Enter the price; get VAT, income tax, invoice total, and net payable.",
+        modeVendorDesc: "Enter the VAT-inclusive vendor bill; price and net payable are extracted.",
         modeCategoryDesc: "Select a category to auto-fill VAT and tax rates before calculation.",
         statusCalculated: "Calculation completed successfully.",
         statusResetDone: "Form reset completed.",
@@ -1392,6 +1392,8 @@
         resCalculatedAt: "Calculated At",
         resTotalDeduction: "Total Deduction",
         resPayable: "Payable Amount",
+        resPrice: "Price (before VAT)",
+        calcBasisNote: "Basis: VAT and income tax are charged on the price; invoice total = price + VAT; payable = price − income tax.",
         localOnlyNote: "Privacy: calculations stay in your browser only (local-only).",
         itTitle: "Income Tax Calculator (Individual)",
         itSubtitle: "Government slab rates — Finance Act 2026, assessment years 2026-27 & 2027-28.",
@@ -1509,8 +1511,8 @@
         statusHistorySaveFailed: "লোকাল স্টোরেজে হিস্ট্রি সংরক্ষণ করা যায়নি।",
         statusHistoryLoadFailed: "লোকাল স্টোরেজ থেকে হিস্ট্রি পড়া যায়নি।",
         categoryPlaceholder: "ক্যাটাগরি নির্বাচন করুন",
-        modeGrossDesc: "বিলের পরিমাণ এবং প্রদত্ত ভ্যাট ও ট্যাক্স হার থেকে গ্রস-আপ মান হিসাব করুন।",
-        modeVendorDesc: "ভেন্ডর বিল থেকে কর্তন রিভার্স এক্সট্রাক্ট করে পরিশোধযোগ্য অর্থ নির্ধারণ করুন।",
+        modeGrossDesc: "মূল্য দিন — ভ্যাট, উৎসে কর, মোট বিল ও পরিশোধযোগ্য অর্থ পান।",
+        modeVendorDesc: "ভ্যাটসহ ভেন্ডর বিল দিন — মূল্য ও পরিশোধযোগ্য অর্থ বের হবে।",
         modeCategoryDesc: "ক্যালকুলেশনের আগে ক্যাটাগরি নির্বাচন করে ভ্যাট ও ট্যাক্স হার স্বয়ংক্রিয়ভাবে পূরণ করুন।",
         statusCalculated: "হিসাব সফলভাবে সম্পন্ন হয়েছে।",
         statusResetDone: "ফর্ম রিসেট সম্পন্ন হয়েছে।",
@@ -1548,6 +1550,8 @@
         resCalculatedAt: "হিসাবের সময়",
         resTotalDeduction: "মোট কর্তন",
         resPayable: "পরিশোধযোগ্য পরিমাণ",
+        resPrice: "মূল্য (ভ্যাটের আগে)",
+        calcBasisNote: "হিসাবভিত্তি: ভ্যাট ও উৎসে কর মূল্যের ওপর; মোট বিল = মূল্য + ভ্যাট; পরিশোধযোগ্য = মূল্য − উৎসে কর।",
         localOnlyNote: "গোপনীয়তা: হিসাব কেবল আপনার ব্রাউজারেই থাকে (লোকাল-ওনলি)।",
         itTitle: "আয়কর ক্যালকুলেটর (ব্যক্তি)",
         itSubtitle: "সরকারি স্ল্যাব অনুযায়ী — অর্থ আইন ২০২৬, করবর্ষ ২০২৬-২৭ ও ২০২৭-২৮।",
@@ -1816,6 +1820,10 @@
     function renderResult(result) {
       const vatLabel = `${t("resVatAmount")} (${formatRate(result.vatRate)}%)`;
       const taxLabel = `${t("resTaxAmount")} (${formatRate(result.taxRate)}%)`;
+      const priceRow =
+        Number.isFinite(result.price) && result.price !== result.bill
+          ? `<div><dt>${t("resPrice")}</dt><dd>${formatAmount(result.price)}</dd></div>`
+          : "";
 
       refs.resultPrimary.innerHTML = `
         <div class="amount-hero">
@@ -1825,6 +1833,7 @@
         <dl class="stat-list">
           <div><dt>${t("resMode")}</dt><dd>${t(`${result.mode}Mode`)}</dd></div>
           <div><dt>${t("resInputBill")}</dt><dd>${formatAmount(result.bill)}</dd></div>
+          ${priceRow}
           <div><dt>${vatLabel}</dt><dd>${formatAmount(result.vatAmount)}</dd></div>
           <div><dt>${taxLabel}</dt><dd>${formatAmount(result.taxAmount)}</dd></div>
         </dl>
@@ -1840,11 +1849,14 @@
           ${result.categoryName ? `<div><dt>${t("resCategory")}</dt><dd>${result.categoryName}</dd></div>` : ""}
           <div><dt>${t("resCalculatedAt")}</dt><dd>${formatDateTime(result.calculatedAt)}</dd></div>
         </dl>
+        <p class="note-line">${t("calcBasisNote")}</p>
         <p class="note-line">${t("localOnlyNote")}</p>
       `;
     }
 
     // Income tax engine — Finance Act 2026 (assessment years 2026-27 & 2027-28).
+    // === IT_ENGINE_START (canonical personal income-tax engine — Finance Act 2026, AY 2026-27 & 2027-28) ===
+    // Pure: plain numbers in, full slab-wise breakdown out (null when income is invalid).
     const IT_THRESHOLDS = {
       general: 400000,
       womenSenior: 450000,
@@ -1860,63 +1872,67 @@
       { width: Infinity, rate: 30 }
     ];
 
-    function computeIncomeTax() {
-      const income = parseNumber(refs.itIncome?.value);
+    function computeIncomeTaxCore(input) {
+      const income = Number(input.income);
       if (!Number.isFinite(income) || income <= 0) return null;
 
-      const threshold = IT_THRESHOLDS[refs.itCategory.value] ?? IT_THRESHOLDS.general;
-      const investmentRaw = parseNumber(refs.itInvestment?.value);
+      const threshold = IT_THRESHOLDS[input.category] ?? IT_THRESHOLDS.general;
+      const investmentRaw = Number(input.investment);
       const investment = Number.isFinite(investmentRaw) && investmentRaw > 0 ? investmentRaw : 0;
-      const firstTime = Boolean(refs.itFirstTime?.checked);
-      const period = refs.itPeriod.value;
+      const firstTime = Boolean(input.firstTime);
+      const period = input.period || "q2";
 
       const slabs = [];
-      let remaining = roundHalfUp2(Math.max(0, income - threshold));
+      let remaining = calcRound2(Math.max(0, income - threshold));
       let grossTax = 0;
       let consumed = 0;
 
       for (const slab of IT_SLABS) {
         if (remaining <= 0) break;
-        const portion = roundHalfUp2(Math.min(remaining, slab.width));
-        const tax = roundHalfUp2(portion * slab.rate / 100);
-        consumed = roundHalfUp2(consumed + portion);
+        const portion = calcRound2(Math.min(remaining, slab.width));
+        const tax = calcRound2(portion * slab.rate / 100);
+        consumed = calcRound2(consumed + portion);
         slabs.push({
           portion,
           rate: slab.rate,
           tax,
-          from: roundHalfUp2(threshold + consumed - portion),
-          to: roundHalfUp2(threshold + consumed)
+          from: calcRound2(threshold + consumed - portion),
+          to: calcRound2(threshold + consumed)
         });
-        grossTax = roundHalfUp2(grossTax + tax);
-        remaining = roundHalfUp2(remaining - portion);
+        grossTax = calcRound2(grossTax + tax);
+        remaining = calcRound2(remaining - portion);
       }
 
-      const rebateCapIncome = roundHalfUp2(income * 0.03);
-      const rebateCapInvestment = roundHalfUp2(investment * 0.10);
-      const rebate = roundHalfUp2(Math.min(rebateCapIncome, rebateCapInvestment, 750000));
-      const taxAfterRebate = Math.max(0, roundHalfUp2(grossTax - rebate));
+      // Rebate = lowest of 3% of total income, 10% of eligible investment, and 750,000.
+      const rebateCapIncome = calcRound2(income * 0.03);
+      const rebateCapInvestment = calcRound2(investment * 0.10);
+      const rebate = calcRound2(Math.min(rebateCapIncome, rebateCapInvestment, 750000));
+      const taxAfterRebate = Math.max(0, calcRound2(grossTax - rebate));
       const exceedsThreshold = income > threshold;
       const minTax = firstTime ? 1000 : 5000;
       const baseTax = exceedsThreshold ? Math.max(taxAfterRebate, minTax) : 0;
       const minTaxApplied = exceedsThreshold && taxAfterRebate < minTax;
 
+      // Quarterly filing adjustment applied to the tax after rebate/minimum floor:
+      // Jul-Sep -5% (cap 25,000) | Oct-Dec 0 | Jan-Mar +2% (min 3,000) | Apr-Jun +5% (min 5,000).
       let filingAdjustment = 0;
       if (baseTax > 0) {
         if (period === "q1") {
-          filingAdjustment = -Math.min(roundHalfUp2(baseTax * 0.05), 25000);
+          filingAdjustment = -Math.min(calcRound2(baseTax * 0.05), 25000);
         } else if (period === "q3") {
-          filingAdjustment = Math.max(roundHalfUp2(baseTax * 0.02), 3000);
+          filingAdjustment = Math.max(calcRound2(baseTax * 0.02), 3000);
         } else if (period === "q4") {
-          filingAdjustment = Math.max(roundHalfUp2(baseTax * 0.05), 5000);
+          filingAdjustment = Math.max(calcRound2(baseTax * 0.05), 5000);
         }
       }
 
-      const payable = Math.max(0, roundHalfUp2(baseTax + filingAdjustment));
-      const effectiveRate = roundHalfUp2((payable / income) * 100);
+      const payable = Math.max(0, calcRound2(baseTax + filingAdjustment));
+      const effectiveRate = calcRound2((payable / income) * 100);
 
       return {
-        income: roundHalfUp2(income),
+        income: calcRound2(income),
         threshold,
+        investment,
         slabs,
         grossTax,
         rebate,
@@ -1928,6 +1944,18 @@
         effectiveRate,
         noTax: !exceedsThreshold
       };
+    }
+
+    // === IT_ENGINE_END ===
+
+    function computeIncomeTax() {
+      return computeIncomeTaxCore({
+        income: parseNumber(refs.itIncome?.value),
+        category: refs.itCategory?.value,
+        investment: parseNumber(refs.itInvestment?.value),
+        firstTime: refs.itFirstTime?.checked,
+        period: refs.itPeriod?.value
+      });
     }
 
     function renderIncomeTax() {
@@ -2242,6 +2270,7 @@
     <table>
       <tr><th>${t("resMode")}</th><td>${modeText}</td></tr>
       <tr><th>${t("resInputBill")}</th><td>${formatAmount(result.bill)}</td></tr>
+      ${Number.isFinite(result.price) && result.price !== result.bill ? `<tr><th>${t("resPrice")}</th><td>${formatAmount(result.price)}</td></tr>` : ""}
       ${showCategory ? `<tr><th>${t("resCategory")}</th><td>${result.categoryName}</td></tr>` : ""}
       <tr><th>${vatLabel}</th><td>${formatAmount(result.vatAmount)}</td></tr>
       <tr><th>${taxLabel}</th><td>${formatAmount(result.taxAmount)}</td></tr>
@@ -2301,7 +2330,8 @@
         return;
       }
 
-      const result = calculateResult(validation.data);
+      const result = computeBillCalculation(validation.data);
+      if (!result) return;
       state.lastResult = result;
       renderResult(result);
       setStatus("statusLivePreview", "neutral");
@@ -2513,6 +2543,7 @@
         bill: roundHalfUp2(Number(result.bill) || input.bill),
         vatRate: roundHalfUp2(Number(result.vatRate) || input.vatRate),
         taxRate: roundHalfUp2(Number(result.taxRate) || input.taxRate),
+        price: Number.isFinite(Number(result.price)) ? roundHalfUp2(Number(result.price)) : undefined,
         vatAmount: roundHalfUp2(Number(result.vatAmount) || 0),
         taxAmount: roundHalfUp2(Number(result.taxAmount) || 0),
         totalDeduction: roundHalfUp2(Number(result.totalDeduction) || 0),
@@ -2587,6 +2618,7 @@
       return {
         ok: true,
         data: {
+          mode: state.mode,
           bill: roundHalfUp2(bill),
           vatRate: roundHalfUp2(vatRate),
           taxRate: roundHalfUp2(taxRate),
@@ -2595,40 +2627,69 @@
       };
     }
 
-    function calculateResult(input) {
-      const totalRate = input.vatRate + input.taxRate;
-      let billBase;
+    // === CALC_ENGINE_START (canonical VAT/TDS bill engine — keep in sync with mobile.html and backend/src/calculate.js) ===
+    // Bangladesh government-bill model:
+    //   price P = contracted amount, VAT-exclusive;
+    //   VAT = vatRate% x P   (statutory VAT, charged on the price)
+    //   TDS = taxRate% x P   (income tax deducted at source, withheld from the price)
+    //   invoice total (gross) = P + VAT
+    //   total deduction       = VAT + TDS   (both remitted to NBR)
+    //   payable to the party  = P - TDS     = gross - total deduction
+    // - gross / category modes: input bill = price -> build the invoice
+    // - vendor mode: input bill = VAT-inclusive invoice total -> price = bill / (1 + VAT%)
+    // Money is rounded half-up to 2 decimals; vendor mode reconciles exactly so
+    // price + VAT === invoice total and payable + total deduction === gross.
+    function calcRound2(value) {
+      return Math.round((value + Number.EPSILON) * 100) / 100;
+    }
+
+    function computeBillCalculation(input) {
+      const mode = ["gross", "vendor", "category"].includes(input?.mode) ? input.mode : "gross";
+      const bill = calcRound2(Number(input?.bill));
+      const vatRate = calcRound2(Number(input?.vatRate));
+      const taxRate = calcRound2(Number(input?.taxRate));
+
+      if (!Number.isFinite(bill) || bill <= 0) return null;
+      if (!Number.isFinite(vatRate) || vatRate < 0 || vatRate > 100) return null;
+      if (!Number.isFinite(taxRate) || taxRate < 0 || taxRate > 100) return null;
+
+      let price;
+      let vatAmount;
+      let taxAmount;
       let grossAmount;
 
-      if (state.mode === "vendor") {
-        billBase = roundHalfUp2(input.bill / (1 + totalRate / 100));
-        grossAmount = roundHalfUp2(input.bill);
+      if (mode === "vendor") {
+        // The vendor bill already includes VAT; income tax is withheld from the price.
+        price = calcRound2(bill / (1 + vatRate / 100));
+        vatAmount = calcRound2(bill - price); // exact: price + VAT === bill
+        taxAmount = calcRound2(price * taxRate / 100);
+        grossAmount = bill;
       } else {
-        billBase = roundHalfUp2(input.bill);
+        price = bill;
+        vatAmount = calcRound2(price * vatRate / 100);
+        taxAmount = calcRound2(price * taxRate / 100);
+        grossAmount = calcRound2(price + vatAmount);
       }
 
-      const vatAmount = roundHalfUp2(billBase * input.vatRate / 100);
-      const taxAmount = roundHalfUp2(billBase * input.taxRate / 100);
-      const totalDeduction = roundHalfUp2(vatAmount + taxAmount);
-
-      if (state.mode !== "vendor") {
-        grossAmount = roundHalfUp2(billBase + totalDeduction);
-      }
+      const totalDeduction = calcRound2(vatAmount + taxAmount);
+      const payableAmount = calcRound2(price - taxAmount);
 
       return {
-        mode: state.mode,
-        bill: input.bill,
-        vatRate: input.vatRate,
-        taxRate: input.taxRate,
+        mode,
+        bill,
+        vatRate,
+        taxRate,
+        price,
         vatAmount,
         taxAmount,
         totalDeduction,
         grossAmount,
-        payableAmount: billBase,
-        categoryName: input.categoryName,
+        payableAmount,
+        categoryName: input?.categoryName || "",
         calculatedAt: new Date().toISOString()
       };
     }
+    // === CALC_ENGINE_END ===
 
     function buildCategoryOptions(notifyIfReset = false) {
       const currentValue = refs.categorySelect.value;
@@ -2862,9 +2923,13 @@
         return;
       }
 
-      const fallbackResult = calculateResult(validation.data);
+      const fallbackResult = computeBillCalculation(validation.data);
       const apiResult = await calculateResultFromApi(validation.data);
       const result = apiResult || fallbackResult;
+      if (!result) {
+        setStatus("errBillInvalid", "error");
+        return;
+      }
       state.lastResult = result;
       renderResult(result);
       addHistory(result);

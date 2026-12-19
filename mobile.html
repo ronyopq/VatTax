@@ -781,25 +781,89 @@
       return { bill: round2(bill), vat: round2(vat), tax: round2(tax) };
     }
 
-    function calculate(input) {
-      const rate = input.vat + input.tax;
-      const base = state.mode === "vendor"
-        ? round2(input.bill / (1 + rate / 100))
-        : input.bill;
+    // === CALC_ENGINE_START (canonical VAT/TDS bill engine — keep in sync with index.html and backend/src/calculate.js) ===
+    // Bangladesh government-bill model:
+    //   price P = contracted amount, VAT-exclusive;
+    //   VAT = vatRate% x P   (statutory VAT, charged on the price)
+    //   TDS = taxRate% x P   (income tax deducted at source, withheld from the price)
+    //   invoice total (gross) = P + VAT
+    //   total deduction       = VAT + TDS   (both remitted to NBR)
+    //   payable to the party  = P - TDS     = gross - total deduction
+    // - gross / category modes: input bill = price -> build the invoice
+    // - vendor mode: input bill = VAT-inclusive invoice total -> price = bill / (1 + VAT%)
+    // Money is rounded half-up to 2 decimals; vendor mode reconciles exactly so
+    // price + VAT === invoice total and payable + total deduction === gross.
+    function calcRound2(value) {
+      return Math.round((value + Number.EPSILON) * 100) / 100;
+    }
 
-      const vatAmount = round2(base * input.vat / 100);
-      const taxAmount = round2(base * input.tax / 100);
-      const totalDeduction = round2(vatAmount + taxAmount);
-      const gross = state.mode === "vendor" ? input.bill : round2(base + totalDeduction);
+    function computeBillCalculation(input) {
+      const mode = ["gross", "vendor", "category"].includes(input?.mode) ? input.mode : "gross";
+      const bill = calcRound2(Number(input?.bill));
+      const vatRate = calcRound2(Number(input?.vatRate));
+      const taxRate = calcRound2(Number(input?.taxRate));
+
+      if (!Number.isFinite(bill) || bill <= 0) return null;
+      if (!Number.isFinite(vatRate) || vatRate < 0 || vatRate > 100) return null;
+      if (!Number.isFinite(taxRate) || taxRate < 0 || taxRate > 100) return null;
+
+      let price;
+      let vatAmount;
+      let taxAmount;
+      let grossAmount;
+
+      if (mode === "vendor") {
+        // The vendor bill already includes VAT; income tax is withheld from the price.
+        price = calcRound2(bill / (1 + vatRate / 100));
+        vatAmount = calcRound2(bill - price); // exact: price + VAT === bill
+        taxAmount = calcRound2(price * taxRate / 100);
+        grossAmount = bill;
+      } else {
+        price = bill;
+        vatAmount = calcRound2(price * vatRate / 100);
+        taxAmount = calcRound2(price * taxRate / 100);
+        grossAmount = calcRound2(price + vatAmount);
+      }
+
+      const totalDeduction = calcRound2(vatAmount + taxAmount);
+      const payableAmount = calcRound2(price - taxAmount);
 
       return {
-        mode: state.mode,
-        bill: input.bill,
+        mode,
+        bill,
+        vatRate,
+        taxRate,
+        price,
         vatAmount,
         taxAmount,
         totalDeduction,
-        payable: base,
-        gross
+        grossAmount,
+        payableAmount,
+        categoryName: input?.categoryName || "",
+        calculatedAt: new Date().toISOString()
+      };
+    }
+    // === CALC_ENGINE_END ===
+
+    function calculate(input) {
+      const r = computeBillCalculation({
+        mode: state.mode,
+        bill: input.bill,
+        vatRate: input.vat,
+        taxRate: input.tax
+      });
+      if (!r) return null;
+
+      return {
+        mode: r.mode,
+        bill: r.bill,
+        vatRate: r.vatRate,
+        taxRate: r.taxRate,
+        vatAmount: r.vatAmount,
+        taxAmount: r.taxAmount,
+        totalDeduction: r.totalDeduction,
+        payable: r.payableAmount,
+        gross: r.grossAmount
       };
     }
 
@@ -840,6 +904,7 @@
         return;
       }
       const result = calculate(input);
+      if (!result) return;
       renderResult(result);
       state.analytics.calculations += 1;
       state.analytics.modeUsage[state.mode] += 1;
