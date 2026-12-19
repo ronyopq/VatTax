@@ -199,22 +199,41 @@
   </div>
 
   <script>
+    // Rates aligned with the Finance Act 2026 / NBR position for FY 2026-27.
     let categories = [
       { id: "standard-goods", en: "Standard Goods", bn: "মানক পণ্য", vat: 15, tax: 5 },
-      { id: "standard-services", en: "Standard Service", bn: "মানক সেবা", vat: 15, tax: 10 },
-      { id: "restaurant-ac", en: "AC Restaurant", bn: "শীতাতপ রেস্তোরাঁ", vat: 15, tax: 5 },
-      { id: "restaurant-nonac", en: "Non-AC Restaurant", bn: "অশীতাতপ রেস্তোরাঁ", vat: 7.5, tax: 5 },
-      { id: "construction", en: "Construction", bn: "নির্মাণ", vat: 7.5, tax: 3 },
+      { id: "standard-services", en: "Standard Service", bn: "মানক সেবা", vat: 15, tax: 5 },
+      { id: "restaurant", en: "General Restaurant", bn: "রেস্তোরাঁ (সাধারণ)", vat: 5, tax: 5 },
+      { id: "restaurant-hotel", en: "Hotel Restaurant (3★+)", bn: "হোটেল রেস্তোরাঁ (৩ তারকা+)", vat: 15, tax: 5 },
+      { id: "hotel-ac", en: "AC Hotel", bn: "এসি হোটেল", vat: 15, tax: 5 },
+      { id: "hotel-nonac", en: "Non-AC Hotel", bn: "নন-এসি হোটেল", vat: 10, tax: 5 },
+      { id: "construction-main", en: "Construction (Main)", bn: "নির্মাণ (প্রধান ঠিকাদার)", vat: 10, tax: 3 },
+      { id: "construction-sub", en: "Construction (Sub)", bn: "নির্মাণ (সাব-কন্ট্রাক্ট)", vat: 7.5, tax: 3 },
       { id: "consultancy", en: "Consultancy", bn: "পরামর্শক", vat: 15, tax: 10 },
-      { id: "transport", en: "Transport", bn: "পরিবহন", vat: 15, tax: 3 },
-      { id: "hotel", en: "Hotel", bn: "হোটেল", vat: 15, tax: 10 },
-      { id: "telecom", en: "Telecom", bn: "টেলিযোগ", vat: 15, tax: 3 }
+      { id: "advertising", en: "Advertising", bn: "বিজ্ঞাপন", vat: 15, tax: 5 },
+      { id: "advertising-online", en: "Online Advertising", bn: "অনলাইন বিজ্ঞাপন", vat: 5, tax: 5 },
+      { id: "freight-transport", en: "Transport & Freight", bn: "পরিবহন ও ফ্রেইট", vat: 15, tax: 2 },
+      { id: "telecom", en: "Mobile Talktime & Data", bn: "মোবাইল টকটাইম ও ডাটা", vat: 15, tax: 20 },
+      { id: "commercial-rent", en: "Commercial Rent", bn: "বাণিজ্যিক ভাড়া", vat: 15, tax: 10 },
+      { id: "security-service", en: "Security Service", bn: "নিরাপত্তা সেবা", vat: 15, tax: 5 },
+      { id: "legal-professional", en: "Legal Service", bn: "আইনি সেবা", vat: 15, tax: 15 },
+      { id: "printing-packaging", en: "Printing & Packaging", bn: "মুদ্রণ ও প্যাকেজিং", vat: 10, tax: 5 },
+      { id: "import-trading", en: "Import & Trading", bn: "আমদানি ও বাণিজ্য", vat: 15, tax: 5 },
+      { id: "wholesale-distribution", en: "Wholesale / Trading", bn: "পাইকারি/ট্রেডিং", vat: 7.5, tax: 5 },
+      { id: "courier", en: "Courier Service", bn: "কুরিয়ার সেবা", vat: 15, tax: 4 },
+      { id: "training", en: "Training / Seminar", bn: "প্রশিক্ষণ/সেমিনার", vat: 15, tax: 4 },
+      { id: "outsourcing", en: "Outsourcing / Manpower", bn: "আউটসোর্সিং/মানবসম্পদ", vat: 15, tax: 5 },
+      { id: "internet-service", en: "Internet Service", bn: "ইন্টারনেট সেবা", vat: 5, tax: 5 },
+      { id: "software-it", en: "Software & IT Service", bn: "সফটওয়্যার ও আইটি সেবা", vat: 5, tax: 5 },
+      { id: "education-training", en: "Education (Exempt)", bn: "শিক্ষা (অব্যাহতি)", vat: 0, tax: 0 },
+      { id: "healthcare-diagnostic", en: "Healthcare (Exempt)", bn: "স্বাস্থ্যসেবা (অব্যাহতি)", vat: 0, tax: 0 },
+      { id: "agriculture-inputs", en: "Agri Inputs (Exempt)", bn: "কৃষি উপকরণ (অব্যাহতি)", vat: 0, tax: 0 }
     ];
 
     const i18n = {
       en: {
         title: "Bangladesh VAT & Tax Calculator",
-        subtitle: "Minimal quick calculator for mobile use",
+        subtitle: "Quick VAT calculator — government rates for FY 2026-27",
         gross: "Gross Up",
         vendor: "Vendor",
         categoryMode: "Category",
@@ -259,7 +278,7 @@
       },
       bn: {
         title: "বাংলাদেশ ভ্যাট ও ট্যাক্স ক্যালকুলেটর",
-        subtitle: "মোবাইলের জন্য মিনিমাল কুইক ক্যালকুলেটর",
+        subtitle: "কুইক ভ্যাট ক্যালকুলেটর — অর্থবছর ২০২৬-২৭ সরকারি হার অনুযায়ী",
         gross: "গ্রস আপ",
         vendor: "ভেন্ডর",
         categoryMode: "ক্যাটাগরি",

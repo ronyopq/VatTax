@@ -126,6 +126,23 @@
       color: #fff;
     }
 
+    .rate-chip {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.6;
+    }
+
+    .rate-chip:hover {
+      background: var(--theme-100, #e3ecda);
+      border-color: var(--theme-200, #c6d8b3);
+      color: var(--theme-900, #1f2919);
+    }
+
     .mode-btn,
     .tab-btn,
     button,
@@ -197,7 +214,7 @@
     }
   </style>
 </head>
-<body class="theme-gross min-h-screen antialiased">
+<body class="theme-category min-h-screen antialiased">
   <canvas id="particleBg" aria-hidden="true"></canvas>
   <div class="mx-auto max-w-7xl px-3 py-4 sm:px-5 lg:px-8 lg:py-8">
     <header class="glass no-print overflow-hidden rounded-[28px] border border-white/80 shadow-soft">
@@ -205,20 +222,20 @@
         <div class="space-y-4">
           <div class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-brand-700">
             <span class="h-2 w-2 rounded-full bg-amber-600"></span>
-            <span data-i18n="badge">Client-Side Compliance Toolkit</span>
+            <span data-i18n="badge">Finance Act 2026 · FY 2026-27 rates</span>
           </div>
           <div>
             <h1 class="text-3xl font-semibold leading-tight text-brand-900 sm:text-4xl" data-i18n="appName">
               Bangladesh VAT &amp; Tax Calculator
             </h1>
             <p class="mt-3 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base" data-i18n="tagline">
-              Unified calculator shell for gross-up, vendor reverse extraction, category billing, history, and audit tools.
+              Simple VAT, supplementary duty and income tax calculations — category-based rates fill in automatically. Updated for FY 2026–27.
             </p>
           </div>
           <div class="flex flex-wrap gap-3 text-xs text-slate-600 sm:text-sm">
-            <div class="rounded-full border border-slate-200 bg-white/70 px-3 py-1.5" data-i18n="pill1">Instant calculation flow</div>
-            <div class="rounded-full border border-slate-200 bg-white/70 px-3 py-1.5" data-i18n="pill2">Bilingual interface</div>
-            <div class="rounded-full border border-slate-200 bg-white/70 px-3 py-1.5" data-i18n="pill3">History and reporting ready</div>
+            <div class="rounded-full border border-slate-200 bg-white/70 px-3 py-1.5" data-i18n="pill1">Government rates, one tap</div>
+            <div class="rounded-full border border-slate-200 bg-white/70 px-3 py-1.5" data-i18n="pill2">Bengali &amp; English</div>
+            <div class="rounded-full border border-slate-200 bg-white/70 px-3 py-1.5" data-i18n="pill3">Income tax calculator included</div>
           </div>
         </div>
 
@@ -275,12 +292,12 @@
         <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-xl font-semibold text-brand-900" data-i18n="calcTitle">Calculator</h2>
-            <p class="mt-1 text-sm text-slate-600" data-i18n="calcSubtitle">Single form for all three SRS calculator modes.</p>
+            <p class="mt-1 text-sm text-slate-600" data-i18n="calcSubtitle">Pick a category, rates fill in automatically, then calculate.</p>
           </div>
           <div class="inline-flex flex-wrap rounded-full border border-slate-200 bg-white/80 p-1">
-            <button type="button" class="mode-btn rounded-full border border-transparent px-4 py-2 text-sm font-medium text-slate-700 transition" data-mode="gross" aria-pressed="true" data-i18n="grossMode">Gross Up</button>
+            <button type="button" class="mode-btn rounded-full border border-transparent px-4 py-2 text-sm font-medium text-slate-700 transition" data-mode="gross" aria-pressed="false" data-i18n="grossMode">Gross Up</button>
             <button type="button" class="mode-btn rounded-full border border-transparent px-4 py-2 text-sm font-medium text-slate-700 transition" data-mode="vendor" aria-pressed="false" data-i18n="vendorMode">Vendor / Procurement</button>
-            <button type="button" class="mode-btn rounded-full border border-transparent px-4 py-2 text-sm font-medium text-slate-700 transition" data-mode="category" aria-pressed="false" data-i18n="categoryMode">Category-Based</button>
+            <button type="button" class="mode-btn rounded-full border border-transparent px-4 py-2 text-sm font-medium text-slate-700 transition" data-mode="category" aria-pressed="true" data-i18n="categoryMode">Category-Based</button>
           </div>
         </div>
 
@@ -295,11 +312,26 @@
             <div class="space-y-2">
               <label for="vatRateInput" class="block text-sm font-semibold text-slate-700" data-i18n="vat">VAT Rate (%)</label>
               <input id="vatRateInput" inputmode="decimal" autocomplete="off" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-800 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100" placeholder="15" required />
+              <div class="flex flex-wrap gap-1.5 pt-0.5" data-rate-chips="vat">
+                <button type="button" class="rate-chip" data-rate="15">15%</button>
+                <button type="button" class="rate-chip" data-rate="10">10%</button>
+                <button type="button" class="rate-chip" data-rate="7.5">7.5%</button>
+                <button type="button" class="rate-chip" data-rate="5">5%</button>
+                <button type="button" class="rate-chip" data-rate="0">0%</button>
+              </div>
             </div>
 
             <div class="space-y-2">
               <label for="taxRateInput" class="block text-sm font-semibold text-slate-700" data-i18n="tax">Tax Rate (%)</label>
               <input id="taxRateInput" inputmode="decimal" autocomplete="off" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-800 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100" placeholder="5" required />
+              <div class="flex flex-wrap gap-1.5 pt-0.5" data-rate-chips="tax">
+                <button type="button" class="rate-chip" data-rate="15">15%</button>
+                <button type="button" class="rate-chip" data-rate="10">10%</button>
+                <button type="button" class="rate-chip" data-rate="5">5%</button>
+                <button type="button" class="rate-chip" data-rate="4">4%</button>
+                <button type="button" class="rate-chip" data-rate="3">3%</button>
+                <button type="button" class="rate-chip" data-rate="0">0%</button>
+              </div>
             </div>
 
             <div id="categoryWrap" class="space-y-2 md:col-span-2" hidden>
@@ -386,42 +418,112 @@
         </div>
       </section>
     </main>
+
+    <section id="incomeTaxSection" class="glass no-print mt-5 rounded-[28px] border border-white/80 p-4 shadow-soft sm:p-5 lg:p-6">
+      <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-semibold text-brand-900" data-i18n="itTitle">Income Tax Calculator (Individual)</h2>
+          <p class="mt-1 text-sm text-slate-600" data-i18n="itSubtitle">Government slab rates — Finance Act 2026, assessment years 2026-27 &amp; 2027-28.</p>
+        </div>
+        <span class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-800" data-i18n="itBadge">Official FY 2026-27 slabs</span>
+      </div>
+
+      <div class="grid gap-5 lg:grid-cols-[0.95fr_1.05fr]">
+        <form id="incomeTaxForm" class="space-y-4" novalidate>
+          <div class="space-y-2">
+            <label for="itIncome" class="block text-sm font-semibold text-slate-700" data-i18n="itIncome">Taxable annual income (৳)</label>
+            <input id="itIncome" inputmode="decimal" autocomplete="off" class="w-full rounded-2xl border border-slate-200 bg-white px-5 py-4 text-2xl font-bold text-slate-800 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100 sm:text-3xl" placeholder="600000" />
+            <p class="text-xs text-slate-500" data-i18n="itIncomeHint">Annual total income after exemptions and salary deductions. Bengali numerals supported.</p>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="space-y-2">
+              <label for="itCategory" class="block text-sm font-semibold text-slate-700" data-i18n="itCategoryLabel">Taxpayer category</label>
+              <select id="itCategory" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-800 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100">
+                <option value="general" data-i18n="itCatGeneral">General taxpayer</option>
+                <option value="womenSenior" data-i18n="itCatWomen">Woman / senior citizen (65+)</option>
+                <option value="disabilityThird" data-i18n="itCatDisability">Person with disability / third gender</option>
+                <option value="fighter" data-i18n="itCatFighter">Gazetted freedom fighter / July fighter</option>
+              </select>
+            </div>
+            <div class="space-y-2">
+              <label for="itPeriod" class="block text-sm font-semibold text-slate-700" data-i18n="itFilingLabel">Return filing period</label>
+              <select id="itPeriod" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-800 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100">
+                <option value="q2" data-i18n="itPeriodQ2">Oct – Dec (standard)</option>
+                <option value="q1" data-i18n="itPeriodQ1">Jul – Sep (5% rebate, up to ৳25,000)</option>
+                <option value="q3" data-i18n="itPeriodQ3">Jan – Mar (+2%, min ৳3,000)</option>
+                <option value="q4" data-i18n="itPeriodQ4">Apr – Jun (+5%, min ৳5,000)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="space-y-2">
+              <label for="itInvestment" class="block text-sm font-semibold text-slate-700" data-i18n="itInvestment">Eligible investment (৳, optional)</label>
+              <input id="itInvestment" inputmode="decimal" autocomplete="off" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-800 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100" placeholder="0" />
+              <p class="text-xs text-slate-500" data-i18n="itInvestmentHint">Rebate = lowest of 3% of income, 10% of investment, or ৳750,000.</p>
+            </div>
+            <div class="flex items-end pb-1">
+              <label for="itFirstTime" class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2.5 text-xs font-semibold text-slate-700">
+                <input id="itFirstTime" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-brand-700 focus:ring-brand-200" />
+                <span data-i18n="itFirstTime">First-time filer (minimum tax ৳1,000)</span>
+              </label>
+            </div>
+          </div>
+        </form>
+
+        <div class="rounded-[24px] border border-slate-200 bg-white/90 p-5">
+          <p class="text-xs uppercase tracking-[0.24em] text-slate-500" data-i18n="itResultTitle">Tax Breakdown</p>
+          <div id="itResult" class="mt-4 space-y-3 text-sm text-slate-700" aria-live="polite">
+            <p class="text-sm text-slate-500" data-i18n="itPlaceholder">Enter your annual taxable income to see the slab-wise calculation.</p>
+          </div>
+          <p class="mt-4 border-t border-slate-200 pt-3 text-[11px] leading-5 text-slate-500" data-i18n="itDisclaimer">Simplified estimate for guidance. File your return as per NBR rules or consult a tax practitioner for final assessment.</p>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script>
+    // Rates aligned with the Finance Act 2026 / NBR position for FY 2026-27.
+    // vatRate = VAT (মূসক) at source, taxRate = income tax / supplementary duty (উৎসে কর / সম্পূরক শুল্ক).
     let categories = [
       { id: "standard-goods", nameEn: "Standard Goods Supply", nameBn: "মানক পণ্য সরবরাহ", vatRate: 15, taxRate: 5, approved: true },
-      { id: "standard-services", nameEn: "Standard Service Supply", nameBn: "মানক সেবা সরবরাহ", vatRate: 15, taxRate: 10, approved: true },
-      { id: "restaurant-ac", nameEn: "Air Conditioned Restaurant", nameBn: "শীতাতপ নিয়ন্ত্রিত রেস্তোরাঁ", vatRate: 15, taxRate: 5, approved: true },
-      { id: "restaurant-nonac", nameEn: "Non-AC Restaurant", nameBn: "অশীতাতপ নিয়ন্ত্রিত রেস্তোরাঁ", vatRate: 7.5, taxRate: 5, approved: true },
-      { id: "construction-main", nameEn: "Construction Service (Main Contractor)", nameBn: "নির্মাণ সেবা (প্রধান ঠিকাদার)", vatRate: 7.5, taxRate: 3, approved: true },
-      { id: "construction-sub", nameEn: "Construction Service (Sub-Contract)", nameBn: "নির্মাণ সেবা (সাব-কন্ট্রাক্ট)", vatRate: 5, taxRate: 3, approved: true },
+      { id: "standard-services", nameEn: "Standard Service Supply", nameBn: "মানক সেবা সরবরাহ", vatRate: 15, taxRate: 5, approved: true },
+      { id: "restaurant", nameEn: "General Restaurant", nameBn: "রেস্তোরাঁ (সাধারণ)", vatRate: 5, taxRate: 5, approved: true },
+      { id: "restaurant-hotel", nameEn: "Hotel Restaurant / Bar (3★+)", nameBn: "হোটেল রেস্তোরাঁ/বার (৩ তারকা+)", vatRate: 15, taxRate: 5, approved: true },
+      { id: "hotel-ac", nameEn: "AC Hotel / Accommodation", nameBn: "এসি হোটেল/আপ্যায়ন", vatRate: 15, taxRate: 5, approved: true },
+      { id: "hotel-nonac", nameEn: "Non-AC Hotel", nameBn: "নন-এসি হোটেল", vatRate: 10, taxRate: 5, approved: true },
+      { id: "construction-main", nameEn: "Construction (Main Contractor)", nameBn: "নির্মাণ (প্রধান ঠিকাদার)", vatRate: 10, taxRate: 3, approved: true },
+      { id: "construction-sub", nameEn: "Construction (Sub-Contract)", nameBn: "নির্মাণ (সাব-কন্ট্রাক্ট)", vatRate: 7.5, taxRate: 3, approved: true },
       { id: "consultancy", nameEn: "Consultancy Service", nameBn: "পরামর্শক সেবা", vatRate: 15, taxRate: 10, approved: true },
-      { id: "advertising", nameEn: "Advertising Service", nameBn: "বিজ্ঞাপন সেবা", vatRate: 15, taxRate: 4, approved: true },
-      { id: "freight-transport", nameEn: "Transport and Freight", nameBn: "পরিবহন ও ফ্রেইট", vatRate: 15, taxRate: 3, approved: true },
-      { id: "telecom", nameEn: "Telecommunication Service", nameBn: "টেলিযোগাযোগ সেবা", vatRate: 15, taxRate: 3, approved: true },
-      { id: "hotel", nameEn: "Hotel and Accommodation", nameBn: "হোটেল ও আবাসন", vatRate: 15, taxRate: 10, approved: true },
+      { id: "advertising", nameEn: "Advertising (Print & Media)", nameBn: "বিজ্ঞাপন (ছাপা ও গণমাধ্যম)", vatRate: 15, taxRate: 5, approved: true },
+      { id: "advertising-online", nameEn: "Online / Social Media Advertising", nameBn: "অনলাইন ও সোশ্যাল মিডিয়া বিজ্ঞাপন", vatRate: 5, taxRate: 5, approved: true },
+      { id: "freight-transport", nameEn: "Transport & Freight", nameBn: "পরিবহন ও ফ্রেইট", vatRate: 15, taxRate: 2, approved: true },
+      { id: "telecom", nameEn: "Mobile Talktime & Data", nameBn: "মোবাইল টকটাইম ও ডাটা", vatRate: 15, taxRate: 20, approved: true },
       { id: "commercial-rent", nameEn: "Commercial Space Rent", nameBn: "বাণিজ্যিক স্থাপনা ভাড়া", vatRate: 15, taxRate: 10, approved: true },
-      { id: "security-service", nameEn: "Security Service", nameBn: "নিরাপত্তা সেবা", vatRate: 15, taxRate: 10, approved: true },
-      { id: "legal-professional", nameEn: "Legal and Professional Service", nameBn: "আইনি ও পেশাগত সেবা", vatRate: 15, taxRate: 10, approved: true },
-      { id: "printing-packaging", nameEn: "Printing and Packaging", nameBn: "মুদ্রণ ও প্যাকেজিং", vatRate: 15, taxRate: 5, approved: true },
-      { id: "import-trading", nameEn: "Import and Trading", nameBn: "আমদানি ও বাণিজ্য", vatRate: 15, taxRate: 5, approved: true },
-      { id: "wholesale-distribution", nameEn: "Wholesale Distribution", nameBn: "পাইকারি বিতরণ", vatRate: 15, taxRate: 5, approved: true },
-      { id: "internet-service", nameEn: "Internet Service", nameBn: "ইন্টারনেট সেবা", vatRate: 5, taxRate: 5, approved: false },
-      { id: "software-it", nameEn: "Software and IT Service", nameBn: "সফটওয়্যার ও আইটি সেবা", vatRate: 5, taxRate: 10, approved: false },
-      { id: "education-training", nameEn: "Education and Training", nameBn: "শিক্ষা ও প্রশিক্ষণ", vatRate: 0, taxRate: 0, approved: false },
-      { id: "healthcare-diagnostic", nameEn: "Healthcare and Diagnostic", nameBn: "স্বাস্থ্যসেবা ও ডায়াগনস্টিক", vatRate: 0, taxRate: 0, approved: false },
-      { id: "agriculture-inputs", nameEn: "Agricultural Inputs", nameBn: "কৃষি উপকরণ", vatRate: 0, taxRate: 0, approved: false }
+      { id: "security-service", nameEn: "Security Service", nameBn: "নিরাপত্তা সেবা", vatRate: 15, taxRate: 5, approved: true },
+      { id: "legal-professional", nameEn: "Legal Service", nameBn: "আইনি সেবা", vatRate: 15, taxRate: 15, approved: true },
+      { id: "printing-packaging", nameEn: "Printing & Packaging", nameBn: "মুদ্রণ ও প্যাকেজিং", vatRate: 10, taxRate: 5, approved: true },
+      { id: "import-trading", nameEn: "Import & Trading", nameBn: "আমদানি ও বাণিজ্য", vatRate: 15, taxRate: 5, approved: true },
+      { id: "wholesale-distribution", nameEn: "Wholesale / Local Trading", nameBn: "পাইকারি বিতরণ (স্থানীয় ট্রেডিং)", vatRate: 7.5, taxRate: 5, approved: true },
+      { id: "courier", nameEn: "Courier Service", nameBn: "কুরিয়ার সেবা", vatRate: 15, taxRate: 4, approved: true },
+      { id: "training", nameEn: "Training / Seminar", nameBn: "প্রশিক্ষণ/সেমিনার", vatRate: 15, taxRate: 4, approved: true },
+      { id: "outsourcing", nameEn: "Outsourcing / Manpower Supply", nameBn: "আউটসোর্সিং/মানবসম্পদ সরবরাহ", vatRate: 15, taxRate: 5, approved: true },
+      { id: "internet-service", nameEn: "Internet Service", nameBn: "ইন্টারনেট সেবা", vatRate: 5, taxRate: 5, approved: true },
+      { id: "software-it", nameEn: "Software & IT-Enabled Service", nameBn: "সফটওয়্যার ও আইটি-সক্ষম সেবা", vatRate: 5, taxRate: 5, approved: true },
+      { id: "education-training", nameEn: "Education & Training (Exempt)", nameBn: "শিক্ষা ও প্রশিক্ষণ (অব্যাহতিপ্রাপ্ত)", vatRate: 0, taxRate: 0, approved: true },
+      { id: "healthcare-diagnostic", nameEn: "Healthcare & Diagnostic (Exempt)", nameBn: "স্বাস্থ্যসেবা ও ডায়াগনস্টিক (অব্যাহতিপ্রাপ্ত)", vatRate: 0, taxRate: 0, approved: true },
+      { id: "agriculture-inputs", nameEn: "Agricultural Inputs (Exempt)", nameBn: "কৃষি উপকরণ (অব্যাহতিপ্রাপ্ত)", vatRate: 0, taxRate: 0, approved: true }
     ];
 
     const dict = {
       en: {
-        badge: "Client-Side Compliance Toolkit",
+        badge: "Finance Act 2026 · FY 2026-27 rates",
         appName: "Bangladesh VAT & Tax Calculator",
-        tagline: "Unified calculator shell for gross-up, vendor reverse extraction, category billing, history, and audit tools.",
-        pill1: "Instant calculation flow",
-        pill2: "Bilingual interface",
-        pill3: "History and reporting ready",
+        tagline: "Simple VAT, supplementary duty and income tax calculations — category-based rates fill in automatically. Updated for FY 2026–27.",
+        pill1: "Government rates, one tap",
+        pill2: "Bengali & English",
+        pill3: "Income tax calculator included",
         language: "Language",
         languageHint: "Switch all labels and datasets instantly",
         apiSettings: "API Settings",
@@ -431,7 +533,7 @@
         insightMode: "Mode",
         insightRecords: "Records",
         calcTitle: "Calculator",
-        calcSubtitle: "Single form for all three SRS calculator modes.",
+        calcSubtitle: "Pick a category, rates fill in automatically, then calculate.",
         grossMode: "Gross Up",
         vendorMode: "Vendor / Procurement",
         categoryMode: "Category-Based",
@@ -447,13 +549,13 @@
         reset: "Reset",
         statusReady: "Form ready for calculation",
         workspace: "Workspace",
-        workspaceHint: "Tabbed result and history area prepared for the next phases.",
+        workspaceHint: "Results and history — everything in one place.",
         resultTab: "Result",
         historyTab: "History",
         resultCard: "Calculation Result",
         deductionCard: "Deduction Summary",
-        placeholderPrimary: "Result card wiring comes in Phase 4.",
-        placeholderSecondary: "Totals, actual pay, QR, and print controls will attach here.",
+        placeholderPrimary: "Enter a bill and press Calculate — the result will appear here.",
+        placeholderSecondary: "Totals, payable amount and print controls appear after calculation.",
         historyPlaceholder: "Auto-saved history, pagination, and clear-history actions will appear here in the next phase.",
         historyEmpty: "No history yet. Submit a calculation to populate history.",
         historySummary: "Total records: {count}",
@@ -500,17 +602,18 @@
         modeCategoryDesc: "Select a category to auto-fill VAT and tax rates before calculation.",
         statusCalculated: "Calculation completed successfully.",
         statusResetDone: "Form reset completed.",
+        statusRateApplied: "Rate applied.",
         statusCategoryApplied: "Category rates applied.",
         statusCategoryReset: "Selected category is not available in Official Mode and has been cleared.",
-        statusApiFallback: "Backend unavailable. Used local calculation.",
+        statusApiFallback: "Local calculation used (private, on-device).",
         statusApiConfigSaved: "API settings saved.",
         statusApiConfigReset: "API settings reset to defaults.",
         statusHistorySynced: "History synced to backend.",
         statusHistorySyncFailed: "History sync failed. Saved locally.",
         apiPerfMeta: "API avg {avg} ms | OK {ok} | Fail {fail}",
-        backendOnline: "Backend: Online",
-        backendOffline: "Backend: Offline",
-        backendChecking: "Backend: Checking",
+        backendOnline: "Sync: Online",
+        backendOffline: "Sync: Local mode",
+        backendChecking: "Sync: Checking",
         officialOnlyCategories: "Official categories only",
         categoryFilterMeta: "Showing {visible} of {total} categories",
         categoryNoMatch: "No category available in current filter",
@@ -533,15 +636,49 @@
         resCalculatedAt: "Calculated At",
         resTotalDeduction: "Total Deduction",
         resPayable: "Payable Amount",
-        localOnlyNote: "Privacy: calculations stay in your browser only (local-only)."
+        localOnlyNote: "Privacy: calculations stay in your browser only (local-only).",
+        itTitle: "Income Tax Calculator (Individual)",
+        itSubtitle: "Government slab rates — Finance Act 2026, assessment years 2026-27 & 2027-28.",
+        itBadge: "Official FY 2026-27 slabs",
+        itIncome: "Taxable annual income (৳)",
+        itIncomeHint: "Annual total income after exemptions and salary deductions. Bengali numerals supported.",
+        itCategoryLabel: "Taxpayer category",
+        itCatGeneral: "General taxpayer",
+        itCatWomen: "Woman / senior citizen (65+)",
+        itCatDisability: "Person with disability / third gender",
+        itCatFighter: "Gazetted freedom fighter / July fighter",
+        itFilingLabel: "Return filing period",
+        itPeriodQ1: "Jul – Sep (5% rebate, up to ৳25,000)",
+        itPeriodQ2: "Oct – Dec (standard)",
+        itPeriodQ3: "Jan – Mar (+2%, min ৳3,000)",
+        itPeriodQ4: "Apr – Jun (+5%, min ৳5,000)",
+        itInvestment: "Eligible investment (৳, optional)",
+        itInvestmentHint: "Rebate = lowest of 3% of income, 10% of investment, or ৳750,000.",
+        itFirstTime: "First-time filer (minimum tax ৳1,000)",
+        itResultTitle: "Tax Breakdown",
+        itPlaceholder: "Enter your annual taxable income to see the slab-wise calculation.",
+        itDisclaimer: "Simplified estimate for guidance. File your return as per NBR rules or consult a tax practitioner for final assessment.",
+        itThreshold: "Tax-free threshold",
+        itSlabNext: "Next",
+        itSlabs: "Slab-wise tax",
+        itGrossTax: "Gross tax",
+        itRebate: "Investment rebate",
+        itRebateNote: "Lowest of: 3% of income · 10% of investment · ৳750,000",
+        itMinTax: "Minimum tax floor",
+        itMinTaxNote: "৳5,000 (৳1,000 for first-time filers) once income crosses the threshold.",
+        itFilingAdjust: "Filing period adjustment",
+        itPayable: "Tax payable",
+        itEffective: "Effective tax rate",
+        itNoTax: "No income tax due — income is within the tax-free threshold.",
+        itInvalid: "Enter a valid income amount to calculate."
       },
       bn: {
-        badge: "ক্লায়েন্ট-সাইড কমপ্লায়েন্স টুলকিট",
+        badge: "অর্থ আইন ২০২৬ · অর্থবছর ২০২৬-২৭",
         appName: "বাংলাদেশ ভ্যাট ও ট্যাক্স ক্যালকুলেটর",
-        tagline: "গ্রস-আপ, ভেন্ডর রিভার্স এক্সট্রাকশন, ক্যাটাগরি বিলিং, হিস্ট্রি এবং অডিট টুলসের জন্য একীভূত ক্যালকুলেটর শেল।",
-        pill1: "তাৎক্ষণিক হিসাব প্রবাহ",
-        pill2: "দ্বিভাষিক ইন্টারফেস",
-        pill3: "হিস্ট্রি ও রিপোর্টিং প্রস্তুত",
+        tagline: "ভ্যাট, সম্পূরক শুল্ক ও আয়করের সহজ হিসাব — ক্যাটাগরি বাছলে সরকারি হার নিজেই বসে। অর্থবছর ২০২৬-২৭ অনুযায়ী হালনাগাদ।",
+        pill1: "এক ট্যাপে সরকারি হার",
+        pill2: "বাংলা ও ইংরেজি",
+        pill3: "আয়কর ক্যালকুলেটরসহ",
         language: "ভাষা",
         languageHint: "সব লেবেল ও ডেটাসেট সঙ্গে সঙ্গে বদলান",
         apiSettings: "API সেটিংস",
@@ -551,7 +688,7 @@
         insightMode: "মোড",
         insightRecords: "রেকর্ড",
         calcTitle: "ক্যালকুলেটর",
-        calcSubtitle: "SRS-এর তিনটি ক্যালকুলেশন মোডের জন্য একক ফর্ম।",
+        calcSubtitle: "ক্যাটাগরি বাছুন → হার নিজেই বসবে → হিসাব করুন।",
         grossMode: "গ্রস আপ",
         vendorMode: "ভেন্ডর / প্রোকিউরমেন্ট",
         categoryMode: "ক্যাটাগরি-ভিত্তিক",
@@ -567,13 +704,13 @@
         reset: "রিসেট",
         statusReady: "ফর্ম হিসাবের জন্য প্রস্তুত",
         workspace: "ওয়ার্কস্পেস",
-        workspaceHint: "পরবর্তী ফেজের জন্য ফলাফল ও ইতিহাসের ট্যাব এলাকা প্রস্তুত করা হয়েছে।",
+        workspaceHint: "ফলাফল ও ইতিহাস — সব কিছু এক জায়গায়।",
         resultTab: "ফলাফল",
         historyTab: "ইতিহাস",
         resultCard: "হিসাবের ফলাফল",
         deductionCard: "কর্তনের সারাংশ",
-        placeholderPrimary: "ফেজ ৪-এ ফলাফল কার্ড যুক্ত হবে।",
-        placeholderSecondary: "মোট, প্রকৃত পরিশোধযোগ্য, কিউআর এবং প্রিন্ট কন্ট্রোল এখানে যুক্ত হবে।",
+        placeholderPrimary: "বিলের পরিমাণ দিয়ে হিসাব করুন — ফলাফল এখানে দেখা যাবে।",
+        placeholderSecondary: "মোট কর্তন, পরিশোধযোগ্য অর্থ ও প্রিন্ট কন্ট্রোল হিসাবের পর দেখা যাবে।",
         historyPlaceholder: "পরবর্তী ফেজে এখানে অটো-সেভড হিস্ট্রি, পেজিনেশন ও ক্লিয়ার-হিস্ট্রি অ্যাকশন আসবে।",
         historyEmpty: "এখনও কোনো হিস্ট্রি নেই। হিসাব সাবমিট করলে এখানে দেখাবে।",
         historySummary: "মোট রেকর্ড: {count}",
@@ -620,17 +757,18 @@
         modeCategoryDesc: "ক্যালকুলেশনের আগে ক্যাটাগরি নির্বাচন করে ভ্যাট ও ট্যাক্স হার স্বয়ংক্রিয়ভাবে পূরণ করুন।",
         statusCalculated: "হিসাব সফলভাবে সম্পন্ন হয়েছে।",
         statusResetDone: "ফর্ম রিসেট সম্পন্ন হয়েছে।",
+        statusRateApplied: "হার প্রয়োগ করা হয়েছে।",
         statusCategoryApplied: "নির্বাচিত ক্যাটাগরির হার প্রয়োগ করা হয়েছে।",
         statusCategoryReset: "অফিসিয়াল মোডে নির্বাচিত ক্যাটাগরি উপলব্ধ নয়, তাই সেটি খালি করা হয়েছে।",
-        statusApiFallback: "ব্যাকএন্ড পাওয়া যায়নি, লোকাল হিসাব ব্যবহার করা হয়েছে।",
+        statusApiFallback: "লোকাল হিসাব ব্যবহৃত হয়েছে (গোপনীয়তার জন্য, ডিভাইসেই)।",
         statusApiConfigSaved: "API সেটিংস সংরক্ষণ করা হয়েছে।",
         statusApiConfigReset: "API সেটিংস ডিফল্টে ফিরিয়ে দেওয়া হয়েছে।",
         statusHistorySynced: "হিস্ট্রি ব্যাকএন্ডে সিঙ্ক হয়েছে।",
         statusHistorySyncFailed: "হিস্ট্রি সিঙ্ক হয়নি, লোকালে সংরক্ষিত আছে।",
         apiPerfMeta: "API গড় {avg} ms | OK {ok} | Fail {fail}",
-        backendOnline: "ব্যাকএন্ড: অনলাইন",
-        backendOffline: "ব্যাকএন্ড: অফলাইন",
-        backendChecking: "ব্যাকএন্ড: যাচাই হচ্ছে",
+        backendOnline: "সংযোগ: অনলাইন",
+        backendOffline: "সংযোগ: লোকাল মোড",
+        backendChecking: "সংযোগ: যাচাই হচ্ছে",
         officialOnlyCategories: "শুধু অফিসিয়াল ক্যাটাগরি",
         categoryFilterMeta: "মোট {total} এর মধ্যে {visible} টি ক্যাটাগরি দেখানো হচ্ছে",
         categoryNoMatch: "বর্তমান ফিল্টারে কোনো ক্যাটাগরি পাওয়া যায়নি",
@@ -653,13 +791,47 @@
         resCalculatedAt: "হিসাবের সময়",
         resTotalDeduction: "মোট কর্তন",
         resPayable: "পরিশোধযোগ্য পরিমাণ",
-        localOnlyNote: "গোপনীয়তা: হিসাব কেবল আপনার ব্রাউজারেই থাকে (লোকাল-ওনলি)।"
+        localOnlyNote: "গোপনীয়তা: হিসাব কেবল আপনার ব্রাউজারেই থাকে (লোকাল-ওনলি)।",
+        itTitle: "আয়কর ক্যালকুলেটর (ব্যক্তি)",
+        itSubtitle: "সরকারি স্ল্যাব অনুযায়ী — অর্থ আইন ২০২৬, করবর্ষ ২০২৬-২৭ ও ২০২৭-২৮।",
+        itBadge: "সরকারি স্ল্যাব (২০২৬-২৭)",
+        itIncome: "করযোগ্য বার্ষিক আয় (৳)",
+        itIncomeHint: "ছাড় ও বেতনভিত্তিক অপরিহার্য ছাড়ের পর মোট বার্ষিক আয়। বাংলা সংখ্যাও চলবে।",
+        itCategoryLabel: "করদাতার শ্রেণি",
+        itCatGeneral: "সাধারণ করদাতা",
+        itCatWomen: "নারী / ৬৫+ বয়স্ক নাগরিক",
+        itCatDisability: "প্রতিবন্ধী / তৃতীয় লিঙ্গ",
+        itCatFighter: "গেজেটভুক্ত মুক্তিযোদ্ধা / জুলাই যোদ্ধা",
+        itFilingLabel: "রিটার্ন জমার সময়",
+        itPeriodQ1: "জুলাই–সেপ্টেম্বর (৫% ছাড়, সর্বোচ্চ ২৫,০০০৳)",
+        itPeriodQ2: "অক্টোবর–ডিসেম্বর (সাধারণ)",
+        itPeriodQ3: "জানুয়ারি–মার্চ (+২%, ন্যূনতম ৩,০০০৳)",
+        itPeriodQ4: "এপ্রিল–জুন (+৫%, ন্যূনতম ৫,০০০৳)",
+        itInvestment: "ছাড়যোগ্য বিনিয়োগ (৳, ঐচ্ছিক)",
+        itInvestmentHint: "রেয়াত = আয়ের ৩%, বিনিয়োগের ১০%, ৭,৫০,০০০৳ — এদের সর্বনিম্ন।",
+        itFirstTime: "নতুন করদাতা (ন্যূনতম কর ১,০০০৳)",
+        itResultTitle: "করের বিশদ হিসাব",
+        itPlaceholder: "বার্ষিক করযোগ্য আয় লিখুন — স্ল্যাব অনুযায়ী হিসাব দেখাবে।",
+        itDisclaimer: "এটি ধারণামূলক সহজ হিসাব। চূড়ান্ত রিটার্ন এনবিআর নির্দেশিকা অনুযায়ী জমা দিন বা কর বিশেষজ্ঞের পরামর্শ নিন।",
+        itThreshold: "করমুক্ত সীমা",
+        itSlabNext: "পরবর্তী",
+        itSlabs: "স্ল্যাব অনুযায়ী কর",
+        itGrossTax: "মোট কর (রেয়াত আগে)",
+        itRebate: "বিনিয়োগ রেয়াত",
+        itRebateNote: "সর্বনিম্ন: আয়ের ৩% · বিনিয়োগের ১০% · ৭,৫০,০০০৳",
+        itMinTax: "ন্যূনতম কর",
+        itMinTaxNote: "সীমা অতিক্রম করলে ৫,০০০৳ (নতুন করদাতা ১,০০০৳)।",
+        itFilingAdjust: "ফাইলিং সময়কালের সংশোধন",
+        itPayable: "পরিশোধযোগ্য আয়কর",
+        itEffective: "কার্যকর করহার",
+        itNoTax: "করমুক্ত সীমার মধ্যে থাকায় কোনো আয়কর প্রযোজ্য নয়।",
+        itInvalid: "হিসাবের জন্য সঠিক আয়ের পরিমাণ লিখুন।"
       }
     };
 
     const state = {
       lang: "bn",
-      mode: "gross",
+      mode: "category",
       activeView: "result",
       statusKey: "statusReady",
       statusTone: "neutral",
@@ -728,7 +900,14 @@
       modeButtons: Array.from(document.querySelectorAll("[data-mode]")),
       tabButtons: Array.from(document.querySelectorAll("[data-tab]")),
       form: document.getElementById("calcForm"),
-      resetBtn: document.getElementById("resetBtn")
+      resetBtn: document.getElementById("resetBtn"),
+      incomeTaxForm: document.getElementById("incomeTaxForm"),
+      itIncome: document.getElementById("itIncome"),
+      itCategory: document.getElementById("itCategory"),
+      itPeriod: document.getElementById("itPeriod"),
+      itInvestment: document.getElementById("itInvestment"),
+      itFirstTime: document.getElementById("itFirstTime"),
+      itResult: document.getElementById("itResult")
     };
 
     function t(key) {
@@ -897,6 +1076,161 @@
           <div class="flex items-center justify-between gap-3"><dt>${t("resCalculatedAt")}</dt><dd class="text-right font-semibold text-slate-900">${formatDateTime(result.calculatedAt)}</dd></div>
           <div class="border-t border-slate-200 pt-2 text-xs text-slate-500">${t("localOnlyNote")}</div>
         </dl>
+      `;
+    }
+
+    // Income tax engine — Finance Act 2026 (assessment years 2026-27 & 2027-28).
+    const IT_THRESHOLDS = {
+      general: 400000,
+      womenSenior: 450000,
+      disabilityThird: 525000,
+      fighter: 550000
+    };
+
+    const IT_SLABS = [
+      { width: 300000, rate: 10 },
+      { width: 400000, rate: 15 },
+      { width: 500000, rate: 20 },
+      { width: 2000000, rate: 25 },
+      { width: Infinity, rate: 30 }
+    ];
+
+    function computeIncomeTax() {
+      const income = parseNumber(refs.itIncome?.value);
+      if (!Number.isFinite(income) || income <= 0) return null;
+
+      const threshold = IT_THRESHOLDS[refs.itCategory.value] ?? IT_THRESHOLDS.general;
+      const investmentRaw = parseNumber(refs.itInvestment?.value);
+      const investment = Number.isFinite(investmentRaw) && investmentRaw > 0 ? investmentRaw : 0;
+      const firstTime = Boolean(refs.itFirstTime?.checked);
+      const period = refs.itPeriod.value;
+
+      const slabs = [];
+      let remaining = roundHalfUp2(Math.max(0, income - threshold));
+      let grossTax = 0;
+      let consumed = 0;
+
+      for (const slab of IT_SLABS) {
+        if (remaining <= 0) break;
+        const portion = roundHalfUp2(Math.min(remaining, slab.width));
+        const tax = roundHalfUp2(portion * slab.rate / 100);
+        consumed = roundHalfUp2(consumed + portion);
+        slabs.push({
+          portion,
+          rate: slab.rate,
+          tax,
+          from: roundHalfUp2(threshold + consumed - portion),
+          to: roundHalfUp2(threshold + consumed)
+        });
+        grossTax = roundHalfUp2(grossTax + tax);
+        remaining = roundHalfUp2(remaining - portion);
+      }
+
+      const rebateCapIncome = roundHalfUp2(income * 0.03);
+      const rebateCapInvestment = roundHalfUp2(investment * 0.10);
+      const rebate = roundHalfUp2(Math.min(rebateCapIncome, rebateCapInvestment, 750000));
+      const taxAfterRebate = Math.max(0, roundHalfUp2(grossTax - rebate));
+      const exceedsThreshold = income > threshold;
+      const minTax = firstTime ? 1000 : 5000;
+      const baseTax = exceedsThreshold ? Math.max(taxAfterRebate, minTax) : 0;
+      const minTaxApplied = exceedsThreshold && taxAfterRebate < minTax;
+
+      let filingAdjustment = 0;
+      if (baseTax > 0) {
+        if (period === "q1") {
+          filingAdjustment = -Math.min(roundHalfUp2(baseTax * 0.05), 25000);
+        } else if (period === "q3") {
+          filingAdjustment = Math.max(roundHalfUp2(baseTax * 0.02), 3000);
+        } else if (period === "q4") {
+          filingAdjustment = Math.max(roundHalfUp2(baseTax * 0.05), 5000);
+        }
+      }
+
+      const payable = Math.max(0, roundHalfUp2(baseTax + filingAdjustment));
+      const effectiveRate = roundHalfUp2((payable / income) * 100);
+
+      return {
+        income: roundHalfUp2(income),
+        threshold,
+        slabs,
+        grossTax,
+        rebate,
+        minTaxApplied,
+        minTax,
+        baseTax,
+        filingAdjustment,
+        payable,
+        effectiveRate,
+        noTax: !exceedsThreshold
+      };
+    }
+
+    function renderIncomeTax() {
+      if (!refs.itResult) return;
+      const result = computeIncomeTax();
+
+      if (!result) {
+        refs.itResult.innerHTML = `<p class="text-sm text-slate-500">${t("itPlaceholder")}</p>`;
+        return;
+      }
+
+      const thresholdRow = `
+        <div class="flex items-center justify-between gap-3">
+          <dt>${t("itThreshold")}</dt>
+          <dd class="font-semibold text-slate-900">${formatAmount(result.threshold)}</dd>
+        </div>`;
+
+      if (result.noTax) {
+        refs.itResult.innerHTML = `
+          <dl class="space-y-2 text-sm text-slate-700">${thresholdRow}</dl>
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-800">${t("itNoTax")}</div>
+        `;
+        return;
+      }
+
+      const slabRows = result.slabs.map((slab) => `
+        <div class="flex items-center justify-between gap-3">
+          <dt>${t("itSlabNext")} ${formatAmount(slab.portion)} × ${formatRate(slab.rate)}%</dt>
+          <dd class="font-semibold text-slate-900">${formatAmount(slab.tax)}</dd>
+        </div>`).join("");
+
+      const minTaxRow = result.minTaxApplied ? `
+        <div class="flex items-center justify-between gap-3">
+          <dt>${t("itMinTax")}<span class="block text-[11px] font-normal text-slate-500">${t("itMinTaxNote")}</span></dt>
+          <dd class="font-semibold text-slate-900">${formatAmount(result.minTax)}</dd>
+        </div>` : "";
+
+      const filingRow = result.filingAdjustment !== 0 ? `
+        <div class="flex items-center justify-between gap-3">
+          <dt>${t("itFilingAdjust")}</dt>
+          <dd class="font-semibold ${result.filingAdjustment < 0 ? "text-emerald-700" : "text-rose-700"}">${result.filingAdjustment < 0 ? "−" : "+"}${formatAmount(Math.abs(result.filingAdjustment))}</dd>
+        </div>` : "";
+
+      refs.itResult.innerHTML = `
+        <dl class="space-y-2 text-sm text-slate-700">${thresholdRow}</dl>
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">${t("itSlabs")}</p>
+          <dl class="mt-2 space-y-1.5 text-sm text-slate-700">${slabRows}</dl>
+        </div>
+        <dl class="space-y-2 text-sm text-slate-700">
+          <div class="flex items-center justify-between gap-3">
+            <dt>${t("itGrossTax")}</dt>
+            <dd class="font-semibold text-slate-900">${formatAmount(result.grossTax)}</dd>
+          </div>
+          <div class="flex items-center justify-between gap-3">
+            <dt>${t("itRebate")}<span class="block text-[11px] font-normal text-slate-500">${t("itRebateNote")}</span></dt>
+            <dd class="font-semibold text-emerald-700">−${formatAmount(result.rebate)}</dd>
+          </div>
+          ${minTaxRow}
+          ${filingRow}
+        </dl>
+        <div class="rounded-2xl bg-brand-50 p-4">
+          <div class="flex items-center justify-between gap-3">
+            <p class="text-sm font-semibold uppercase tracking-[0.16em] text-brand-700">${t("itPayable")}</p>
+            <p class="text-2xl font-bold text-brand-900">${formatAmount(result.payable)}</p>
+          </div>
+          <p class="mt-1 text-right text-xs text-brand-700">${t("itEffective")}: ${formatRate(result.effectiveRate)}%</p>
+        </div>
       `;
     }
 
@@ -1307,7 +1641,7 @@
       }
 
       if (state.apiHealthy === false) {
-        refs.backendHealthBadge.classList.add("border-rose-200", "bg-rose-50", "text-rose-700");
+        refs.backendHealthBadge.classList.add("border-amber-200", "bg-amber-50", "text-amber-700");
         refs.backendHealthBadge.textContent = t("backendOffline");
         return;
       }
@@ -1318,6 +1652,10 @@
 
     function renderApiPerfMeta() {
       if (!refs.apiPerfMeta) return;
+      if (state.apiMetrics.ok === 0) {
+        refs.apiPerfMeta.textContent = "";
+        return;
+      }
       const avg = state.apiMetrics.ok > 0
         ? roundHalfUp2(state.apiMetrics.totalMs / state.apiMetrics.ok)
         : 0;
@@ -1619,6 +1957,7 @@
       renderInsightPanel();
       renderBackendHealth();
       renderApiPerfMeta();
+      renderIncomeTax();
     }
 
     function renderModeDescription() {
@@ -1634,6 +1973,9 @@
       state.mode = mode;
       const isCategory = mode === "category";
       refs.categoryWrap.hidden = !isCategory;
+      document.querySelectorAll("[data-rate-chips]").forEach((group) => {
+        group.hidden = isCategory;
+      });
       refs.vatRateInput.readOnly = false;
       refs.taxRateInput.readOnly = false;
       refs.vatRateInput.classList.remove("bg-slate-50");
@@ -1747,6 +2089,26 @@
     refs.vatRateInput.addEventListener("blur", normalizeRateOnBlur);
     refs.taxRateInput.addEventListener("blur", normalizeRateOnBlur);
 
+    document.querySelectorAll("[data-rate-chips]").forEach((group) => {
+      const target = group.dataset.rateChips === "vat" ? refs.vatRateInput : refs.taxRateInput;
+      group.querySelectorAll(".rate-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          target.value = chip.dataset.rate;
+          setStatus("statusRateApplied", "success");
+          liveUpdateResult();
+        });
+      });
+    });
+
+    [refs.itIncome, refs.itInvestment].forEach((input) => {
+      input.addEventListener("input", renderIncomeTax);
+      input.addEventListener("change", renderIncomeTax);
+    });
+    [refs.itCategory, refs.itPeriod, refs.itFirstTime].forEach((input) => {
+      input.addEventListener("change", renderIncomeTax);
+    });
+    refs.incomeTaxForm.addEventListener("submit", (event) => event.preventDefault());
+
     refs.form.addEventListener("submit", async (event) => {
       event.preventDefault();
       const validation = validateInputs();
@@ -1807,8 +2169,9 @@
     refs.resetBtn.addEventListener("click", () => {
       refs.form.reset();
       state.lastResult = null;
-      setMode("gross");
       buildCategoryOptions();
+      setMode("category");
+      ensureDefaultCategory();
       renderEmptyResults();
       setStatus("statusResetDone", "success");
     });
@@ -1894,6 +2257,14 @@
       });
     }
 
+    function ensureDefaultCategory() {
+      if (refs.categorySelect.value) return;
+      const fallback = categories.find((item) => item.approved) || categories[0];
+      if (!fallback) return;
+      refs.categorySelect.value = fallback.id;
+      refs.categorySelect.dispatchEvent(new Event("change"));
+    }
+
     async function initApp() {
       loadHistory();
       loadApiConfig();
@@ -1903,7 +2274,8 @@
       initParticleBackground();
       renderText();
       renderEmptyResults();
-      setMode("gross");
+      setMode("category");
+      ensureDefaultCategory();
       setTab("result");
     }
 
