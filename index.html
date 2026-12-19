@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -19,180 +19,968 @@
         extend: {
           colors: {
             brand: {
-              50: "#f4f7f1",
-              100: "#e3ecda",
-              200: "#c6d8b3",
-              300: "#9db77f",
-              500: "#5f7f45",
-              700: "#334528",
-              900: "#1f2919"
+              50: "#eef7f2",
+              100: "#d9efe3",
+              200: "#b5dfcb",
+              300: "#86c9ab",
+              500: "#0f7a5c",
+              700: "#0b5c45",
+              900: "#083d2f"
             }
           },
           boxShadow: {
-            soft: "0 22px 55px rgba(15, 23, 42, 0.10)"
+            soft: "0 18px 44px -20px rgba(13, 34, 26, 0.28)"
           }
         }
       }
     };
   </script>
   <style>
+    :root {
+      --bg: #f2f5f1;
+      --surface: #ffffff;
+      --ink: #15241e;
+      --muted: #61716a;
+      --line: #e6ebe6;
+      --gold: #b7891f;
+      --brand-50: #eef7f2;
+      --brand-100: #d9efe3;
+      --brand-200: #b5dfcb;
+      --brand-300: #86c9ab;
+      --brand-500: #0f7a5c;
+      --brand-700: #0b5c45;
+      --brand-900: #083d2f;
+      --radius: 22px;
+      --shadow: 0 1px 2px rgba(13, 34, 26, 0.04), 0 18px 44px -20px rgba(13, 34, 26, 0.28);
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
     body {
-      --theme-50: #f4f7f1;
-      --theme-100: #e3ecda;
-      --theme-200: #c6d8b3;
-      --theme-500: #5f7f45;
-      --theme-700: #334528;
-      --theme-900: #1f2919;
-      font-family: "Noto Serif Bengali", serif;
+      --theme-50: var(--brand-50);
+      --theme-100: var(--brand-100);
+      --theme-200: var(--brand-200);
+      --theme-300: var(--brand-300);
+      --theme-500: var(--brand-500);
+      --theme-700: var(--brand-700);
+      --theme-900: var(--brand-900);
+      font-family: "Hind Siliguri", "Noto Sans Bengali", ui-sans-serif, system-ui, sans-serif;
+      color: var(--ink);
       background:
-        radial-gradient(circle at top left, rgba(191, 141, 63, 0.14), transparent 25%),
-        radial-gradient(circle at bottom right, rgba(95, 127, 69, 0.16), transparent 28%),
-        linear-gradient(180deg, #faf7ef 0%, #f3f7f1 100%);
-      color: #0f172a;
+        radial-gradient(900px 480px at 6% -8%, rgba(15, 122, 92, 0.14), transparent 62%),
+        radial-gradient(760px 420px at 102% 4%, rgba(183, 137, 31, 0.12), transparent 58%),
+        radial-gradient(760px 520px at 50% 118%, rgba(15, 118, 110, 0.12), transparent 62%),
+        var(--bg);
+      min-height: 100vh;
       transition: background 420ms ease, color 320ms ease;
+      -webkit-font-smoothing: antialiased;
     }
 
     body.theme-gross {
-      --theme-50: #f4f7f1;
-      --theme-100: #e3ecda;
-      --theme-200: #c6d8b3;
-      --theme-500: #5f7f45;
-      --theme-700: #334528;
-      --theme-900: #1f2919;
+      --theme-50: var(--brand-50);
+      --theme-100: var(--brand-100);
+      --theme-200: var(--brand-200);
+      --theme-500: var(--brand-500);
+      --theme-700: var(--brand-700);
+      --theme-900: var(--brand-900);
     }
 
     body.theme-vendor {
-      --theme-50: #eef5ff;
-      --theme-100: #dbeafe;
-      --theme-200: #bfdbfe;
-      --theme-500: #2563eb;
-      --theme-700: #1d4ed8;
-      --theme-900: #1e3a8a;
-      background:
-        radial-gradient(circle at top left, rgba(37, 99, 235, 0.16), transparent 25%),
-        radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.18), transparent 30%),
-        linear-gradient(180deg, #f2f7ff 0%, #eaf2ff 100%);
+      --theme-50: #fdf6ea;
+      --theme-100: #f9ead0;
+      --theme-200: #f0d6a4;
+      --theme-300: #e3b871;
+      --theme-500: #b45309;
+      --theme-700: #92400e;
+      --theme-900: #5c2f06;
     }
 
     body.theme-category {
-      --theme-50: #fdf2f8;
-      --theme-100: #fce7f3;
-      --theme-200: #fbcfe8;
-      --theme-500: #db2777;
-      --theme-700: #be185d;
-      --theme-900: #831843;
-      background:
-        radial-gradient(circle at top left, rgba(219, 39, 119, 0.16), transparent 25%),
-        radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.18), transparent 30%),
-        linear-gradient(180deg, #fff5fb 0%, #fff0f8 100%);
+      --theme-50: var(--brand-50);
+      --theme-100: var(--brand-100);
+      --theme-200: var(--brand-200);
+      --theme-500: var(--brand-500);
+      --theme-700: var(--brand-700);
+      --theme-900: var(--brand-900);
     }
 
     #particleBg {
       position: fixed;
       inset: 0;
-      z-index: -1;
       width: 100%;
       height: 100%;
+      z-index: 0;
       pointer-events: none;
-    }
-
-    [class*="text-brand-"] {
-      color: var(--theme-900) !important;
-    }
-
-    [class*="border-brand-"] {
-      border-color: var(--theme-200) !important;
-    }
-
-    [class*="bg-brand-50"] {
-      background-color: var(--theme-50) !important;
-    }
-
-    [class*="bg-brand-700"] {
-      background-color: var(--theme-700) !important;
-    }
-
-    .glass {
-      background: rgba(255, 255, 255, 0.72);
-      -webkit-backdrop-filter: blur(14px);
-      backdrop-filter: blur(14px);
-      transition: background-color 360ms ease, border-color 360ms ease, box-shadow 360ms ease;
-    }
-
-    .tab-btn[aria-selected="true"],
-    .mode-btn[aria-pressed="true"] {
-      background: var(--theme-700);
-      border-color: var(--theme-700);
-      color: #fff;
-    }
-
-    .rate-chip {
-      border: 1px solid #e2e8f0;
-      background: #f8fafc;
-      color: #334155;
-      border-radius: 999px;
-      padding: 2px 10px;
-      font-size: 11px;
-      font-weight: 600;
-      line-height: 1.6;
-    }
-
-    .rate-chip:hover {
-      background: var(--theme-100, #e3ecda);
-      border-color: var(--theme-200, #c6d8b3);
-      color: var(--theme-900, #1f2919);
-    }
-
-    .mode-btn,
-    .tab-btn,
-    button,
-    input,
-    select,
-    section,
-    article,
-    .rounded-2xl,
-    .rounded-3xl,
-    .rounded-\[24px\],
-    .rounded-\[28px\] {
-      transition: background-color 320ms ease, border-color 320ms ease, color 240ms ease, box-shadow 320ms ease;
-    }
-
-    #particleBg {
+      opacity: 0.5;
       transition: filter 420ms ease, opacity 420ms ease;
     }
 
-    body.theme-gross #particleBg {
-      filter: hue-rotate(0deg) saturate(1);
-      opacity: 1;
-    }
-
     body.theme-vendor #particleBg {
-      filter: hue-rotate(32deg) saturate(1.06);
-      opacity: 0.96;
+      filter: hue-rotate(38deg) saturate(1.05);
+      opacity: 0.44;
     }
 
     body.theme-category #particleBg {
-      filter: hue-rotate(-26deg) saturate(1.08);
-      opacity: 0.98;
+      filter: hue-rotate(-8deg) saturate(1.04);
+      opacity: 0.52;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 16px 44px;
+    }
+
+    /* ---------- Top bar ---------- */
+    .topbar {
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.82);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      flex: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(135deg, var(--brand-500), var(--brand-700));
+      box-shadow: 0 10px 20px -10px rgba(11, 92, 69, 0.75);
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .brand-tag {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--brand-700);
+      background: var(--brand-50);
+      border: 1px solid var(--brand-200);
+      padding: 7px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 18px;
+      cursor: pointer;
+      transition: background-color 240ms ease, border-color 240ms ease, color 200ms ease, transform 160ms ease, box-shadow 240ms ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-soft {
+      background: #fff;
+      border-color: var(--line);
+      color: #33443d;
+    }
+
+    .btn-soft:hover {
+      background: #f6f8f6;
+      border-color: #d8ded8;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--theme-500), var(--theme-700));
+      box-shadow: 0 12px 26px -14px var(--theme-700);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 14px 30px -14px var(--theme-700);
+    }
+
+    .btn-xs {
+      font-size: 12px;
+      padding: 6px 14px;
+    }
+
+    .btn-danger-soft {
+      background: #fff5f5;
+      border-color: #f5cccc;
+      color: #b4232c;
+    }
+
+    .btn-danger-soft:hover {
+      background: #ffecec;
+    }
+
+    /* ---------- API panel ---------- */
+    .api-panel {
+      margin-top: 12px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .api-panel-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .api-grid {
+      display: grid;
+      gap: 8px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 640px) {
+      .api-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--ink);
+      background: #fbfcfb;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 14px;
+      transition: border-color 200ms ease, box-shadow 200ms ease, background 200ms ease;
+    }
+
+    .input:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--theme-500);
+      box-shadow: 0 0 0 4px var(--theme-100);
+    }
+
+    .input-sm {
+      font-size: 13px;
+      padding: 9px 12px;
+      border-radius: 12px;
+    }
+
+    .input-hero {
+      font-size: 27px;
+      font-weight: 700;
+      padding: 16px 18px;
+      border-radius: 18px;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .input::placeholder {
+      color: #9aa8a1;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      margin: 30px 4px 4px;
+      max-width: 780px;
+    }
+
+    .hero-tagline {
+      font-size: clamp(21px, 2.6vw, 28px);
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .hero-tagline em {
+      font-style: normal;
+      color: var(--brand-700);
+      font-weight: 700;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: #43534c;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 6px 18px -14px rgba(13, 34, 26, 0.5);
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    /* ---------- Layout & cards ---------- */
+    .layout {
+      display: grid;
+      gap: 18px;
+      margin-top: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 1024px) {
+      .layout {
+        grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 26px;
+      }
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .card-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ---------- Segmented controls ---------- */
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background: #f1f4f1;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+    }
+
+    .mode-btn,
+    .tab-btn {
+      border: none;
+      background: transparent;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: #5b6b64;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: background-color 220ms ease, color 200ms ease, box-shadow 220ms ease;
+    }
+
+    .mode-btn:hover,
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .mode-btn[aria-pressed="true"],
+    .tab-btn[aria-selected="true"] {
+      background: var(--theme-700);
+      color: #fff;
+      box-shadow: 0 8px 18px -10px var(--theme-700);
+    }
+
+    /* ---------- Form ---------- */
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #33443d;
+      margin-bottom: 7px;
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: #8a988f;
+      margin-top: 6px;
+    }
+
+    .field-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    @media (min-width: 560px) {
+      .field-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .rate-chip {
+      border: 1px solid var(--line);
+      background: #f7f9f7;
+      color: #3d4f47;
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.7;
+      cursor: pointer;
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+
+    .rate-chip:hover {
+      background: var(--theme-100);
+      border-color: var(--theme-200);
+      color: var(--theme-900);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding: 10px 13px;
+      background: #f7f9f7;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #43534c;
+    }
+
+    .check-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--brand-700);
+      cursor: pointer;
+    }
+
+    .meta-small {
+      font-size: 11px;
+      font-weight: 500;
+      color: #8a988f;
+    }
+
+    .hint-bar {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      background: var(--theme-50);
+      border: 1px dashed var(--theme-200);
+      border-radius: 15px;
+      padding: 12px 15px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--theme-900);
+      margin-bottom: 16px;
+    }
+
+    .hint-bar strong {
+      display: block;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--theme-700);
+      margin-bottom: 3px;
+    }
+
+    .form-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .form-actions .btn-primary {
+      font-size: 14.5px;
+      padding: 12px 26px;
+    }
+
+    #formStatus {
+      font-size: 13px;
+      color: var(--muted);
+      flex-basis: 100%;
+    }
+
+    @media (min-width: 560px) {
+      #formStatus {
+        flex-basis: auto;
+      }
+    }
+
+    /* ---------- Panels / results ---------- */
+    .panel {
+      background: #fbfcfb;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .panel + .panel {
+      margin-top: 14px;
+    }
+
+    .eyebrow {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #93a19a;
+      margin-bottom: 12px;
+    }
+
+    .amount-hero {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(155deg, var(--theme-50), #ffffff 72%);
+      border: 1px solid var(--theme-200);
+      border-radius: 16px;
+      padding: 14px 17px;
+    }
+
+    .amount-hero-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: var(--theme-700);
+    }
+
+    .amount-hero-value {
+      font-size: clamp(26px, 4vw, 33px);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--theme-900);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .stat-list {
+      display: grid;
+      margin-top: 12px;
+      font-size: 13.5px;
+    }
+
+    .stat-list > div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 9px 2px;
+      border-bottom: 1px dashed #e9ede9;
+    }
+
+    .stat-list > div:last-child {
+      border-bottom: none;
+    }
+
+    .stat-list dt {
+      color: #5b6b64;
+      min-width: 0;
+    }
+
+    .stat-list dd {
+      font-weight: 700;
+      color: var(--ink);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    .note-line {
+      font-size: 11.5px;
+      color: #93a19a;
+      margin-top: 10px;
+      line-height: 1.55;
+    }
+
+    .note-line.right {
+      text-align: right;
+      font-weight: 600;
+      color: var(--theme-700);
+    }
+
+    .sub-note {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      color: #93a19a;
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+
+    .stat-list.tight {
+      margin-top: 6px;
+    }
+
+    .stat-list dd.neg {
+      color: #0b7a52;
+    }
+
+    .stat-list dd.pos {
+      color: #c2413b;
+    }
+
+    .empty-note {
+      font-size: 13.5px;
+      color: #8a988f;
+      line-height: 1.65;
+    }
+
+    .empty-boxed {
+      border: 1.5px dashed #dde3dd;
+      background: #f8faf8;
+      border-radius: 16px;
+      padding: 26px 18px;
+      text-align: center;
+    }
+
+    .ok-note {
+      background: #ecf8f1;
+      border: 1px solid #c9ecda;
+      color: #0b6b45;
+      font-weight: 600;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .row-end {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .stat-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #93a19a;
+      margin-bottom: 4px;
+    }
+
+    .slab-box {
+      background: #f7f9f7;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 13px 15px;
+      margin-top: 14px;
+    }
+
+    /* ---------- History ---------- */
+    .history-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .history-summary {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .history-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .history-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .hist-row {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      transition: border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .hist-row:hover {
+      border-color: var(--theme-200);
+      box-shadow: 0 10px 24px -20px rgba(13, 34, 26, 0.45);
+    }
+
+    .hist-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: #93a19a;
+    }
+
+    .hist-grid {
+      display: grid;
+      gap: 6px 14px;
+      margin-top: 11px;
+      font-size: 13.5px;
+      color: #45554e;
+    }
+
+    @media (min-width: 560px) {
+      .hist-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .hist-grid span strong {
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hist-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .hist-category {
+      font-size: 12px;
+      color: #8a988f;
+    }
+
+    .pager {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .pager-info {
+      font-size: 12px;
+      color: #8a988f;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* ---------- Income tax ---------- */
+    .it-card {
+      margin-top: 18px;
+      background:
+        linear-gradient(180deg, rgba(238, 247, 242, 0.65), rgba(255, 255, 255, 0) 130px),
+        rgba(255, 255, 255, 0.94);
+    }
+
+    .it-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--brand-700);
+      background: #fff;
+      border: 1px solid var(--brand-200);
+      padding: 7px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .it-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    @media (min-width: 1024px) {
+      .it-grid {
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      }
+    }
+
+    .check-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: #f7f9f7;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #43534c;
+      cursor: pointer;
+      height: 100%;
+      box-sizing: border-box;
+    }
+
+    .check-card input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--brand-700);
+      cursor: pointer;
+    }
+
+    .it-result-panel {
+      background: #fbfcfb;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      height: 100%;
+    }
+
+    .disclaimer {
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: #93a19a;
+      border-top: 1px solid var(--line);
+      margin-top: 16px;
+      padding-top: 12px;
+    }
+
+    /* ---------- Footer ---------- */
+    .site-footer {
+      margin-top: 30px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(13, 34, 26, 0.08);
+      text-align: center;
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .site-footer strong {
+      color: var(--brand-700);
+    }
+
+    /* ---------- Transitions & print ---------- */
+    .mode-btn,
+    .tab-btn,
+    .btn,
+    .input,
+    .rate-chip,
+    .card,
+    .panel,
+    .hist-row,
+    .amount-hero,
+    .segmented {
+      transition: background-color 260ms ease, border-color 260ms ease, color 200ms ease, box-shadow 260ms ease;
     }
 
     @media (prefers-reduced-motion: reduce) {
       body,
-      .glass,
+      .btn,
+      .input,
       .mode-btn,
       .tab-btn,
-      button,
-      input,
-      select,
-      section,
-      article,
+      .rate-chip,
       #particleBg {
         transition: none !important;
       }
-    }
-
-    [hidden] {
-      display: none !important;
     }
 
     @media print {
@@ -204,115 +992,97 @@
         background: #fff;
       }
 
-      .glass {
-        border: 1px solid #d1d5db;
+      .card,
+      .panel,
+      .topbar {
         box-shadow: none;
+        border: 1px solid #d8ded8;
         background: #fff;
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
       }
     }
   </style>
 </head>
-<body class="theme-category min-h-screen antialiased">
+<body class="theme-category">
   <canvas id="particleBg" aria-hidden="true"></canvas>
-  <div class="mx-auto max-w-7xl px-3 py-4 sm:px-5 lg:px-8 lg:py-8">
-    <header class="glass no-print overflow-hidden rounded-[28px] border border-white/80 shadow-soft">
-      <div class="grid gap-5 px-4 py-5 lg:grid-cols-[1.2fr_0.8fr] lg:px-8 lg:py-7">
-        <div class="space-y-4">
-          <div class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/70 px-3 py-1 text-xs font-semibold uppercase tracking-[0.24em] text-brand-700">
-            <span class="h-2 w-2 rounded-full bg-amber-600"></span>
-            <span data-i18n="badge">Finance Act 2026 · FY 2026-27 rates</span>
-          </div>
-          <div>
-            <h1 class="text-3xl font-semibold leading-tight text-brand-900 sm:text-4xl" data-i18n="appName">
-              Bangladesh VAT &amp; Tax Calculator
-            </h1>
-            <p class="mt-3 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base" data-i18n="tagline">
-              Simple VAT, supplementary duty and income tax calculations — category-based rates fill in automatically. Updated for FY 2026–27.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-3 text-xs text-slate-600 sm:text-sm">
-            <div class="rounded-full border border-slate-200 bg-white/70 px-3 py-1.5" data-i18n="pill1">Government rates, one tap</div>
-            <div class="rounded-full border border-slate-200 bg-white/70 px-3 py-1.5" data-i18n="pill2">Bengali &amp; English</div>
-            <div class="rounded-full border border-slate-200 bg-white/70 px-3 py-1.5" data-i18n="pill3">Income tax calculator included</div>
-          </div>
-        </div>
 
-        <div class="grid gap-3">
-          <section class="rounded-3xl border border-brand-100 bg-white/90 p-4">
-            <div class="flex items-center justify-between gap-3">
-              <div>
-                <p class="text-xs uppercase tracking-[0.24em] text-slate-500" data-i18n="language">Language</p>
-                <p class="mt-1 text-sm text-slate-600" data-i18n="languageHint">Switch all labels and datasets instantly</p>
-                <p id="backendHealthBadge" class="mt-2 inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-semibold"></p>
-                <p id="apiPerfMeta" class="mt-2 text-[11px] text-slate-600"></p>
-              </div>
-              <div class="flex items-center gap-2">
-                <button id="apiSettingsToggle" type="button" class="rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50" data-i18n="apiSettings">API Settings</button>
-                <button id="langToggle" type="button" class="rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-800 transition hover:bg-brand-100">বাংলা</button>
-              </div>
-            </div>
-            <div id="apiSettingsPanel" class="mt-3 space-y-2 rounded-xl border border-slate-200 bg-white/80 p-3" hidden>
-              <div class="grid gap-2 sm:grid-cols-3">
-                <input id="apiBaseInput" class="rounded-lg border border-slate-200 px-3 py-2 text-xs" placeholder="/api/v1" />
-                <input id="apiTimeoutInput" type="number" min="100" step="100" class="rounded-lg border border-slate-200 px-3 py-2 text-xs" placeholder="3500" />
-                <input id="apiRetryInput" type="number" min="0" step="1" class="rounded-lg border border-slate-200 px-3 py-2 text-xs" placeholder="1" />
-              </div>
-              <div class="flex items-center gap-2">
-                <button id="apiSettingsSave" type="button" class="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700" data-i18n="save">Save</button>
-                <button id="apiSettingsReset" type="button" class="rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-700" data-i18n="reset">Reset</button>
-                <button id="apiSettingsHealth" type="button" class="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700" data-i18n="checkHealth">Check Health</button>
-              </div>
-            </div>
-            <div class="mt-4 rounded-2xl border border-brand-200/70 bg-brand-50/60 p-3">
-              <p class="text-xs font-semibold uppercase tracking-[0.22em] text-brand-700" data-i18n="insightTitle">Live Insight</p>
-              <p class="mt-1 text-xs leading-5 text-slate-600" data-i18n="insightHint">Current mode, history stats, and quick readiness pulse.</p>
-              <div class="mt-3 grid gap-2 sm:grid-cols-2">
-                <div class="rounded-xl border border-white/80 bg-white/80 p-2.5">
-                  <p class="text-[11px] uppercase tracking-[0.16em] text-slate-500" data-i18n="insightMode">Mode</p>
-                  <p id="insightModeValue" class="mt-1 text-sm font-semibold text-brand-900"></p>
-                </div>
-                <div class="rounded-xl border border-white/80 bg-white/80 p-2.5">
-                  <p class="text-[11px] uppercase tracking-[0.16em] text-slate-500" data-i18n="insightRecords">Records</p>
-                  <p id="insightHistoryValue" class="mt-1 text-sm font-semibold text-brand-900">0</p>
-                </div>
-              </div>
-              <div class="mt-3 h-2 overflow-hidden rounded-full bg-white/90">
-                <div id="insightPulse" class="h-full w-2/3 rounded-full bg-brand-700"></div>
-              </div>
-            </div>
-          </section>
+  <div class="page">
+    <header class="topbar no-print">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">৳</span>
+        <div class="min-w-0">
+          <p class="brand-name" data-i18n="appName">বাংলাদেশ ভ্যাট ও ট্যাক্স ক্যালকুলেটর</p>
+          <p class="brand-tag" data-i18n="badge">অর্থ আইন ২০২৬ · অর্থবছর ২০২৬-২৭</p>
         </div>
+      </div>
+      <div class="top-actions">
+        <button id="langToggle" type="button" class="btn btn-soft">English</button>
+        <button id="apiSettingsToggle" type="button" class="btn btn-soft" data-i18n="apiSettings">API সেটিংস</button>
       </div>
     </header>
 
-    <main class="mt-5 grid gap-5 lg:grid-cols-[1.03fr_0.97fr]">
-      <section class="glass no-print rounded-[28px] border border-white/80 p-4 shadow-soft sm:p-5 lg:p-6">
-        <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+    <div id="apiSettingsPanel" class="api-panel no-print" hidden>
+      <p class="api-panel-title" data-i18n="apiSettings">API সেটিংস</p>
+      <div class="api-grid">
+        <input id="apiBaseInput" class="input input-sm" placeholder="/api/v1" />
+        <input id="apiTimeoutInput" class="input input-sm" type="number" min="100" step="100" placeholder="3500" />
+        <input id="apiRetryInput" class="input input-sm" type="number" min="0" step="1" placeholder="1" />
+      </div>
+      <div class="form-actions" style="margin-top: 10px;">
+        <button id="apiSettingsSave" type="button" class="btn btn-soft btn-xs" data-i18n="save">সংরক্ষণ</button>
+        <button id="apiSettingsReset" type="button" class="btn btn-soft btn-xs" data-i18n="reset">রিসেট</button>
+        <button id="apiSettingsHealth" type="button" class="btn btn-soft btn-xs" data-i18n="checkHealth">হেলথ চেক</button>
+        <span id="backendHealthBadge" class="meta-small"></span>
+      </div>
+    </div>
+
+    <section class="hero no-print">
+      <p class="hero-tagline" data-i18n="tagline">ভ্যাট, সম্পূরক শুল্ক ও আয়করের সহজ হিসাব — ক্যাটাগরি বাছলে সরকারি হার নিজেই বসে।</p>
+      <div class="hero-pills">
+        <span class="pill" data-i18n="pill1">এক ট্যাপে সরকারি হার</span>
+        <span class="pill" data-i18n="pill2">বাংলা ও ইংরেজি</span>
+        <span class="pill" data-i18n="pill3">আয়কর ক্যালকুলেটরসহ</span>
+      </div>
+    </section>
+
+    <main class="layout">
+      <section class="card no-print">
+        <div class="card-head">
           <div>
-            <h2 class="text-xl font-semibold text-brand-900" data-i18n="calcTitle">Calculator</h2>
-            <p class="mt-1 text-sm text-slate-600" data-i18n="calcSubtitle">Pick a category, rates fill in automatically, then calculate.</p>
+            <h2 class="card-title" data-i18n="calcTitle">ক্যালকুলেটর</h2>
+            <p class="card-sub" data-i18n="calcSubtitle">ক্যাটাগরি বাছুন → হার নিজেই বসবে → হিসাব করুন।</p>
           </div>
-          <div class="inline-flex flex-wrap rounded-full border border-slate-200 bg-white/80 p-1">
-            <button type="button" class="mode-btn rounded-full border border-transparent px-4 py-2 text-sm font-medium text-slate-700 transition" data-mode="gross" aria-pressed="false" data-i18n="grossMode">Gross Up</button>
-            <button type="button" class="mode-btn rounded-full border border-transparent px-4 py-2 text-sm font-medium text-slate-700 transition" data-mode="vendor" aria-pressed="false" data-i18n="vendorMode">Vendor / Procurement</button>
-            <button type="button" class="mode-btn rounded-full border border-transparent px-4 py-2 text-sm font-medium text-slate-700 transition" data-mode="category" aria-pressed="true" data-i18n="categoryMode">Category-Based</button>
+          <div class="segmented" role="group" aria-label="Calculator modes">
+            <button type="button" class="mode-btn" data-mode="gross" aria-pressed="false" data-i18n="grossMode">গ্রস আপ</button>
+            <button type="button" class="mode-btn" data-mode="vendor" aria-pressed="false" data-i18n="vendorMode">ভেন্ডর / প্রোকিউরমেন্ট</button>
+            <button type="button" class="mode-btn" data-mode="category" aria-pressed="true" data-i18n="categoryMode">ক্যাটাগরি-ভিত্তিক</button>
           </div>
         </div>
 
-        <form id="calcForm" class="space-y-5" novalidate>
-          <div class="grid gap-4 md:grid-cols-2">
-            <div class="space-y-2 md:col-span-2">
-              <label for="billInput" class="block text-sm font-semibold text-slate-700" data-i18n="bill">Bill Amount</label>
-              <input id="billInput" inputmode="decimal" autocomplete="off" class="w-full rounded-2xl border border-slate-200 bg-white px-5 py-4 text-2xl font-bold text-slate-800 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100 sm:text-3xl" placeholder="100000.00" required />
-              <p class="text-xs text-slate-500" data-i18n="billHint">Supports English and Bengali numerals. Maximum 10,000,000.</p>
-            </div>
+        <form id="calcForm" novalidate>
+          <div class="field">
+            <label for="billInput" class="field-label" data-i18n="bill">বিলের পরিমাণ</label>
+            <input id="billInput" class="input input-hero" inputmode="decimal" autocomplete="off" placeholder="100000.00" required />
+            <p class="field-hint" data-i18n="billHint">ইংরেজি ও বাংলা সংখ্যা সমর্থিত। সর্বোচ্চ ১০,০০,০০০।</p>
+          </div>
 
-            <div class="space-y-2">
-              <label for="vatRateInput" class="block text-sm font-semibold text-slate-700" data-i18n="vat">VAT Rate (%)</label>
-              <input id="vatRateInput" inputmode="decimal" autocomplete="off" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-800 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100" placeholder="15" required />
-              <div class="flex flex-wrap gap-1.5 pt-0.5" data-rate-chips="vat">
+          <div id="categoryWrap" class="field" hidden>
+            <label for="categorySelect" class="field-label" data-i18n="category">ক্যাটাগরি</label>
+            <select id="categorySelect" class="input"></select>
+            <p class="field-hint" data-i18n="categoryHint">ক্যাটাগরি মোডে নির্বাচিত ক্যাটাগরি থেকে হার পূরণ হবে।</p>
+            <div class="check-row">
+              <label for="officialCategoryOnly">
+                <input id="officialCategoryOnly" type="checkbox" checked />
+                <span data-i18n="officialOnlyCategories">শুধু অফিসিয়াল ক্যাটাগরি</span>
+              </label>
+              <span id="categoryFilterMeta" class="meta-small"></span>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="vatRateInput" class="field-label" data-i18n="vat">ভ্যাট হার (%)</label>
+              <input id="vatRateInput" class="input" inputmode="decimal" autocomplete="off" placeholder="15" required />
+              <div class="chips" data-rate-chips="vat">
                 <button type="button" class="rate-chip" data-rate="15">15%</button>
                 <button type="button" class="rate-chip" data-rate="10">10%</button>
                 <button type="button" class="rate-chip" data-rate="7.5">7.5%</button>
@@ -320,11 +1090,10 @@
                 <button type="button" class="rate-chip" data-rate="0">0%</button>
               </div>
             </div>
-
-            <div class="space-y-2">
-              <label for="taxRateInput" class="block text-sm font-semibold text-slate-700" data-i18n="tax">Tax Rate (%)</label>
-              <input id="taxRateInput" inputmode="decimal" autocomplete="off" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-800 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100" placeholder="5" required />
-              <div class="flex flex-wrap gap-1.5 pt-0.5" data-rate-chips="tax">
+            <div class="field">
+              <label for="taxRateInput" class="field-label" data-i18n="tax">ট্যাক্স হার (%)</label>
+              <input id="taxRateInput" class="input" inputmode="decimal" autocomplete="off" placeholder="5" required />
+              <div class="chips" data-rate-chips="tax">
                 <button type="button" class="rate-chip" data-rate="15">15%</button>
                 <button type="button" class="rate-chip" data-rate="10">10%</button>
                 <button type="button" class="rate-chip" data-rate="5">5%</button>
@@ -333,154 +1102,141 @@
                 <button type="button" class="rate-chip" data-rate="0">0%</button>
               </div>
             </div>
+          </div>
 
-            <div id="categoryWrap" class="space-y-2 md:col-span-2" hidden>
-              <label for="categorySelect" class="block text-sm font-semibold text-slate-700" data-i18n="category">Category</label>
-              <select id="categorySelect" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-800 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100"></select>
-              <p class="text-xs text-slate-500" data-i18n="categoryHint">Category mode fills rates from the selected category.</p>
-              <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2">
-                <label for="officialCategoryOnly" class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700">
-                  <input id="officialCategoryOnly" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-brand-700 focus:ring-brand-200" checked />
-                  <span data-i18n="officialOnlyCategories">Official categories only</span>
-                </label>
-                <p id="categoryFilterMeta" class="text-[11px] text-slate-500"></p>
-              </div>
+          <div class="hint-bar">
+            <div>
+              <strong data-i18n="activeMode">সক্রিয় মোড</strong>
+              <span id="modeDescription">ক্যালকুলেশনের আগে ক্যাটাগরি নির্বাচন করে ভ্যাট ও ট্যাক্স হার স্বয়ংক্রিয়ভাবে পূরণ করুন।</span>
             </div>
           </div>
 
-          <section class="rounded-[24px] border border-dashed border-brand-200 bg-brand-50/70 p-4">
-            <h3 class="text-sm font-semibold uppercase tracking-[0.24em] text-brand-700" data-i18n="activeMode">Active Mode</h3>
-            <p id="modeDescription" class="mt-2 text-sm leading-6 text-brand-900">
-              Calculate gross-up values from bill amount and entered VAT and tax rates.
-            </p>
-          </section>
-
-          <div class="flex flex-wrap items-center gap-3">
-            <button type="submit" class="rounded-full bg-brand-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-900" data-i18n="calculate">Calculate</button>
-            <button id="resetBtn" type="button" class="rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50" data-i18n="reset">Reset</button>
-            <p id="formStatus" class="text-sm text-slate-500" role="status" aria-live="polite">Form ready for calculation</p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" data-i18n="calculate">হিসাব করুন</button>
+            <button id="resetBtn" type="button" class="btn btn-soft" data-i18n="reset">রিসেট</button>
+            <p id="formStatus" role="status" aria-live="polite">ফর্ম হিসাবের জন্য প্রস্তুত</p>
           </div>
         </form>
       </section>
 
-      <section class="space-y-5">
-        <div class="glass rounded-[28px] border border-white/80 p-4 shadow-soft sm:p-5 lg:p-6">
-          <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="text-xl font-semibold text-brand-900" data-i18n="workspace">Workspace</h2>
-              <p class="mt-1 text-sm text-slate-600" data-i18n="workspaceHint">Tabbed result and history area prepared for the next phases.</p>
+      <section class="card no-print">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title" data-i18n="workspace">ওয়ার্কস্পেস</h2>
+            <p class="card-sub" data-i18n="workspaceHint">ফলাফল ও ইতিহাস — সব কিছু এক জায়গায়।</p>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Workspace views">
+            <button id="tabResult" type="button" class="tab-btn" data-tab="result" role="tab" aria-controls="resultView" aria-selected="true" data-i18n="resultTab">ফলাফল</button>
+            <button id="tabHistory" type="button" class="tab-btn" data-tab="history" role="tab" aria-controls="historyView" aria-selected="false" data-i18n="historyTab">ইতিহাস</button>
+          </div>
+        </div>
+
+        <div id="resultView" role="tabpanel" aria-labelledby="tabResult" aria-live="polite" aria-atomic="true">
+          <div class="panel">
+            <p class="eyebrow" data-i18n="resultCard">হিসাবের ফলাফল</p>
+            <div id="resultPrimary">
+              <p class="empty-note" data-i18n="placeholderPrimary">বিলের পরিমাণ দিয়ে হিসাব করুন — ফলাফল এখানে দেখা যাবে।</p>
             </div>
-            <div class="inline-flex rounded-full border border-slate-200 bg-white/80 p-1" role="tablist" aria-label="Workspace views">
-              <button id="tabResult" type="button" class="tab-btn rounded-full border border-transparent px-4 py-2 text-sm font-medium text-slate-700 transition" data-tab="result" role="tab" aria-controls="resultView" aria-selected="true" data-i18n="resultTab">Result</button>
-              <button id="tabHistory" type="button" class="tab-btn rounded-full border border-transparent px-4 py-2 text-sm font-medium text-slate-700 transition" data-tab="history" role="tab" aria-controls="historyView" aria-selected="false" data-i18n="historyTab">History</button>
+          </div>
+          <div class="panel">
+            <p class="eyebrow" data-i18n="deductionCard">কর্তনের সারাংশ</p>
+            <div id="deductionPrimary">
+              <p class="empty-note" data-i18n="placeholderSecondary">মোট কর্তন, পরিশোধযোগ্য অর্থ ও প্রিন্ট কন্ট্রোল হিসাবের পর দেখা যাবে।</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-end">
+          <button id="printReportBtn" type="button" class="btn btn-soft btn-xs" data-i18n="printReport">প্রিন্ট রিপোর্ট</button>
+        </div>
+
+        <div id="historyView" role="tabpanel" aria-labelledby="tabHistory" hidden>
+          <div class="history-toolbar">
+            <p id="historySummary" class="history-summary"></p>
+            <div class="history-actions">
+              <button id="exportCsvBtn" type="button" class="btn btn-soft btn-xs" data-i18n="exportCsv">CSV এক্সপোর্ট</button>
+              <button id="exportPdfBtn" type="button" class="btn btn-soft btn-xs" data-i18n="exportPdf">PDF এক্সপোর্ট</button>
+              <button id="clearHistoryBtn" type="button" class="btn btn-danger-soft btn-xs" data-i18n="clearHistory">হিস্ট্রি মুছুন</button>
             </div>
           </div>
 
-          <div id="resultView" class="grid gap-4 md:grid-cols-2" role="tabpanel" aria-labelledby="tabResult" aria-live="polite" aria-atomic="true">
-            <article class="rounded-[24px] border border-slate-200 bg-white/90 p-5">
-              <p class="text-xs uppercase tracking-[0.24em] text-slate-500" data-i18n="resultCard">Calculation Result</p>
-              <div id="resultPrimary" class="mt-4 rounded-2xl bg-slate-50 p-4">
-                <p class="text-sm text-slate-500" data-i18n="placeholderPrimary">Result card wiring comes in Phase 4.</p>
-              </div>
-            </article>
-            <article class="rounded-[24px] border border-slate-200 bg-white/90 p-5">
-              <p class="text-xs uppercase tracking-[0.24em] text-slate-500" data-i18n="deductionCard">Deduction Summary</p>
-              <div id="deductionPrimary" class="mt-4 rounded-2xl bg-slate-50 p-4">
-                <p class="text-sm text-slate-500" data-i18n="placeholderSecondary">Totals, actual pay, QR, and print controls will attach here.</p>
-              </div>
-            </article>
-          </div>
+          <div id="historyList" class="history-list"></div>
 
-          <div class="mt-4 flex justify-end">
-            <button id="printReportBtn" type="button" class="rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50" data-i18n="printReport">Print Report</button>
-          </div>
-
-          <div id="historyView" role="tabpanel" aria-labelledby="tabHistory" hidden>
-            <div class="space-y-4 rounded-[24px] border border-slate-200 bg-white/90 p-4 sm:p-5">
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <p id="historySummary" class="text-sm text-slate-600"></p>
-                <div class="flex flex-wrap gap-2">
-                  <button id="exportCsvBtn" type="button" class="rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-xs font-semibold text-brand-800 transition hover:bg-brand-100" data-i18n="exportCsv">Export CSV</button>
-                  <button id="exportPdfBtn" type="button" class="rounded-full border border-brand-200 bg-white px-4 py-2 text-xs font-semibold text-brand-800 transition hover:bg-brand-50" data-i18n="exportPdf">Export PDF</button>
-                  <button id="clearHistoryBtn" type="button" class="rounded-full border border-rose-300 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100" data-i18n="clearHistory">Clear History</button>
-                </div>
-              </div>
-
-              <div id="historyList" class="space-y-3"></div>
-
-              <div class="flex items-center justify-between gap-3 border-t border-slate-200 pt-3">
-                <button id="historyPrevBtn" type="button" class="rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50" data-i18n="historyPrev">Previous</button>
-                <p id="historyPageInfo" class="text-xs text-slate-500"></p>
-                <button id="historyNextBtn" type="button" class="rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50" data-i18n="historyNext">Next</button>
-              </div>
-            </div>
+          <div class="pager">
+            <button id="historyPrevBtn" type="button" class="btn btn-soft btn-xs" data-i18n="historyPrev">পূর্ববর্তী</button>
+            <p id="historyPageInfo" class="pager-info"></p>
+            <button id="historyNextBtn" type="button" class="btn btn-soft btn-xs" data-i18n="historyNext">পরবর্তী</button>
           </div>
         </div>
       </section>
     </main>
 
-    <section id="incomeTaxSection" class="glass no-print mt-5 rounded-[28px] border border-white/80 p-4 shadow-soft sm:p-5 lg:p-6">
-      <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+    <section id="incomeTaxSection" class="card it-card no-print">
+      <div class="card-head">
         <div>
-          <h2 class="text-xl font-semibold text-brand-900" data-i18n="itTitle">Income Tax Calculator (Individual)</h2>
-          <p class="mt-1 text-sm text-slate-600" data-i18n="itSubtitle">Government slab rates — Finance Act 2026, assessment years 2026-27 &amp; 2027-28.</p>
+          <h2 class="card-title" data-i18n="itTitle">আয়কর ক্যালকুলেটর (ব্যক্তি)</h2>
+          <p class="card-sub" data-i18n="itSubtitle">সরকারি স্ল্যাব অনুযায়ী — অর্থ আইন ২০২৬, করবর্ষ ২০২৬-২৭ ও ২০২৭-২৮।</p>
         </div>
-        <span class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-800" data-i18n="itBadge">Official FY 2026-27 slabs</span>
+        <span class="it-badge" data-i18n="itBadge">সরকারি স্ল্যাব (২০২৬-২৭)</span>
       </div>
 
-      <div class="grid gap-5 lg:grid-cols-[0.95fr_1.05fr]">
-        <form id="incomeTaxForm" class="space-y-4" novalidate>
-          <div class="space-y-2">
-            <label for="itIncome" class="block text-sm font-semibold text-slate-700" data-i18n="itIncome">Taxable annual income (৳)</label>
-            <input id="itIncome" inputmode="decimal" autocomplete="off" class="w-full rounded-2xl border border-slate-200 bg-white px-5 py-4 text-2xl font-bold text-slate-800 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100 sm:text-3xl" placeholder="600000" />
-            <p class="text-xs text-slate-500" data-i18n="itIncomeHint">Annual total income after exemptions and salary deductions. Bengali numerals supported.</p>
+      <div class="it-grid">
+        <form id="incomeTaxForm" novalidate>
+          <div class="field">
+            <label for="itIncome" class="field-label" data-i18n="itIncome">করযোগ্য বার্ষিক আয় (৳)</label>
+            <input id="itIncome" class="input input-hero" inputmode="decimal" autocomplete="off" placeholder="600000" />
+            <p class="field-hint" data-i18n="itIncomeHint">ছাড় ও বেতন অপরিহার্য ছাড়ের পর মোট বার্ষিক আয়। বাংলা সংখ্যাও চলবে।</p>
           </div>
 
-          <div class="grid gap-4 sm:grid-cols-2">
-            <div class="space-y-2">
-              <label for="itCategory" class="block text-sm font-semibold text-slate-700" data-i18n="itCategoryLabel">Taxpayer category</label>
-              <select id="itCategory" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-800 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100">
-                <option value="general" data-i18n="itCatGeneral">General taxpayer</option>
-                <option value="womenSenior" data-i18n="itCatWomen">Woman / senior citizen (65+)</option>
-                <option value="disabilityThird" data-i18n="itCatDisability">Person with disability / third gender</option>
-                <option value="fighter" data-i18n="itCatFighter">Gazetted freedom fighter / July fighter</option>
+          <div class="field-grid">
+            <div class="field">
+              <label for="itCategory" class="field-label" data-i18n="itCategoryLabel">করদাতার শ্রেণি</label>
+              <select id="itCategory" class="input">
+                <option value="general" data-i18n="itCatGeneral">সাধারণ করদাতা</option>
+                <option value="womenSenior" data-i18n="itCatWomen">নারী / ৬৫+ বয়স্ক নাগরিক</option>
+                <option value="disabilityThird" data-i18n="itCatDisability">প্রতিবন্ধী / তৃতীয় লিঙ্গ</option>
+                <option value="fighter" data-i18n="itCatFighter">গেজেটভুক্ত মুক্তিযোদ্ধা / জুলাই যোদ্ধা</option>
               </select>
             </div>
-            <div class="space-y-2">
-              <label for="itPeriod" class="block text-sm font-semibold text-slate-700" data-i18n="itFilingLabel">Return filing period</label>
-              <select id="itPeriod" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-800 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100">
-                <option value="q2" data-i18n="itPeriodQ2">Oct – Dec (standard)</option>
-                <option value="q1" data-i18n="itPeriodQ1">Jul – Sep (5% rebate, up to ৳25,000)</option>
-                <option value="q3" data-i18n="itPeriodQ3">Jan – Mar (+2%, min ৳3,000)</option>
-                <option value="q4" data-i18n="itPeriodQ4">Apr – Jun (+5%, min ৳5,000)</option>
+            <div class="field">
+              <label for="itPeriod" class="field-label" data-i18n="itFilingLabel">রিটার্ন জমার সময়</label>
+              <select id="itPeriod" class="input">
+                <option value="q2" data-i18n="itPeriodQ2">অক্টোবর–ডিসেম্বর (সাধারণ)</option>
+                <option value="q1" data-i18n="itPeriodQ1">জুলাই–সেপ্টেম্বর (৫% ছাড়, সর্বোচ্চ ২৫,০০০৳)</option>
+                <option value="q3" data-i18n="itPeriodQ3">জানুয়ারি–মার্চ (+২%, ন্যূনতম ৩,০০০৳)</option>
+                <option value="q4" data-i18n="itPeriodQ4">এপ্রিল–জুন (+৫%, ন্যূনতম ৫,০০০৳)</option>
               </select>
             </div>
           </div>
 
-          <div class="grid gap-4 sm:grid-cols-2">
-            <div class="space-y-2">
-              <label for="itInvestment" class="block text-sm font-semibold text-slate-700" data-i18n="itInvestment">Eligible investment (৳, optional)</label>
-              <input id="itInvestment" inputmode="decimal" autocomplete="off" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-800 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100" placeholder="0" />
-              <p class="text-xs text-slate-500" data-i18n="itInvestmentHint">Rebate = lowest of 3% of income, 10% of investment, or ৳750,000.</p>
+          <div class="field-grid">
+            <div class="field">
+              <label for="itInvestment" class="field-label" data-i18n="itInvestment">ছাড়যোগ্য বিনিয়োগ (৳, ঐচ্ছিক)</label>
+              <input id="itInvestment" class="input" inputmode="decimal" autocomplete="off" placeholder="0" />
+              <p class="field-hint" data-i18n="itInvestmentHint">রেয়াত = আয়ের ৩%, বিনিয়োগের ১০%, ৭,৫০,০০০৳ — এদের সর্বনিম্ন।</p>
             </div>
-            <div class="flex items-end pb-1">
-              <label for="itFirstTime" class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-2.5 text-xs font-semibold text-slate-700">
-                <input id="itFirstTime" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-brand-700 focus:ring-brand-200" />
-                <span data-i18n="itFirstTime">First-time filer (minimum tax ৳1,000)</span>
+            <div class="field">
+              <label class="check-card" for="itFirstTime">
+                <input id="itFirstTime" type="checkbox" />
+                <span data-i18n="itFirstTime">নতুন করদাতা (ন্যূনতম কর ১,০০০৳)</span>
               </label>
             </div>
           </div>
         </form>
 
-        <div class="rounded-[24px] border border-slate-200 bg-white/90 p-5">
-          <p class="text-xs uppercase tracking-[0.24em] text-slate-500" data-i18n="itResultTitle">Tax Breakdown</p>
-          <div id="itResult" class="mt-4 space-y-3 text-sm text-slate-700" aria-live="polite">
-            <p class="text-sm text-slate-500" data-i18n="itPlaceholder">Enter your annual taxable income to see the slab-wise calculation.</p>
+        <div class="it-result-panel">
+          <p class="eyebrow" data-i18n="itResultTitle">করের বিশদ হিসাব</p>
+          <div id="itResult" aria-live="polite">
+            <p class="empty-note" data-i18n="itPlaceholder">বার্ষিক করযোগ্য আয় লিখুন — স্ল্যাব অনুযায়ী হিসাব দেখাবে।</p>
           </div>
-          <p class="mt-4 border-t border-slate-200 pt-3 text-[11px] leading-5 text-slate-500" data-i18n="itDisclaimer">Simplified estimate for guidance. File your return as per NBR rules or consult a tax practitioner for final assessment.</p>
+          <p class="disclaimer" data-i18n="itDisclaimer">এটি ধারণামূলক সহজ হিসাব। চূড়ান্ত রিটার্ন এনবিআর নির্দেশিকা অনুযায়ী জমা দিন বা কর বিশেষজ্ঞের পরামর্শ নিন।</p>
         </div>
       </div>
     </section>
+
+    <footer class="site-footer no-print">
+      <p data-i18n="footerNote">হিসাব কাঠামো: অর্থ আইন ২০২৬ ও এনবিআর নির্দেশিকা অনুযায়ী (অর্থবছর ২০২৬-২৭)। চূড়ান্ত রিটার্নের জন্য পেশাদার পরামর্শ নিন।</p>
+    </footer>
   </div>
 
   <script>
@@ -658,6 +1414,7 @@
         itResultTitle: "Tax Breakdown",
         itPlaceholder: "Enter your annual taxable income to see the slab-wise calculation.",
         itDisclaimer: "Simplified estimate for guidance. File your return as per NBR rules or consult a tax practitioner for final assessment.",
+        footerNote: "Rates follow the Finance Act 2026 and NBR guidelines (FY 2026-27). Consult a tax professional before filing the final return.",
         itThreshold: "Tax-free threshold",
         itSlabNext: "Next",
         itSlabs: "Slab-wise tax",
@@ -813,6 +1570,7 @@
         itResultTitle: "করের বিশদ হিসাব",
         itPlaceholder: "বার্ষিক করযোগ্য আয় লিখুন — স্ল্যাব অনুযায়ী হিসাব দেখাবে।",
         itDisclaimer: "এটি ধারণামূলক সহজ হিসাব। চূড়ান্ত রিটার্ন এনবিআর নির্দেশিকা অনুযায়ী জমা দিন বা কর বিশেষজ্ঞের পরামর্শ নিন।",
+        footerNote: "হিসাব কাঠামো: অর্থ আইন ২০২৬ ও এনবিআর নির্দেশিকা অনুযায়ী (অর্থবছর ২০২৬-২৭)। চূড়ান্ত রিটার্নের জন্য পেশাদার পরামর্শ নিন।",
         itThreshold: "করমুক্ত সীমা",
         itSlabNext: "পরবর্তী",
         itSlabs: "স্ল্যাব অনুযায়ী কর",
@@ -1051,31 +1809,38 @@
     }
 
     function renderEmptyResults() {
-      refs.resultPrimary.innerHTML = `<p class="text-sm text-slate-500">${t("placeholderPrimary")}</p>`;
-      refs.deductionPrimary.innerHTML = `<p class="text-sm text-slate-500">${t("placeholderSecondary")}</p>`;
+      refs.resultPrimary.innerHTML = `<p class="empty-note">${t("placeholderPrimary")}</p>`;
+      refs.deductionPrimary.innerHTML = `<p class="empty-note">${t("placeholderSecondary")}</p>`;
     }
 
     function renderResult(result) {
       const vatLabel = `${t("resVatAmount")} (${formatRate(result.vatRate)}%)`;
       const taxLabel = `${t("resTaxAmount")} (${formatRate(result.taxRate)}%)`;
+
       refs.resultPrimary.innerHTML = `
-        <dl class="space-y-2 text-sm text-slate-700">
-          <div class="flex items-center justify-between gap-3"><dt>${t("resMode")}</dt><dd class="font-semibold text-slate-900">${t(`${result.mode}Mode`)}</dd></div>
-          <div class="flex items-center justify-between gap-3"><dt>${t("resInputBill")}</dt><dd class="font-semibold text-slate-900">${formatAmount(result.bill)}</dd></div>
-          <div class="flex items-center justify-between gap-3"><dt>${vatLabel}</dt><dd class="font-semibold text-slate-900">${formatAmount(result.vatAmount)}</dd></div>
-          <div class="flex items-center justify-between gap-3"><dt>${taxLabel}</dt><dd class="font-semibold text-slate-900">${formatAmount(result.taxAmount)}</dd></div>
-          <div class="flex items-center justify-between gap-3 border-t border-slate-200 pt-2"><dt>${t("resGrossAmount")}</dt><dd class="font-semibold text-brand-900">${formatAmount(result.grossAmount)}</dd></div>
+        <div class="amount-hero">
+          <span class="amount-hero-label">${t("resGrossAmount")}</span>
+          <span class="amount-hero-value">${formatAmount(result.grossAmount)}</span>
+        </div>
+        <dl class="stat-list">
+          <div><dt>${t("resMode")}</dt><dd>${t(`${result.mode}Mode`)}</dd></div>
+          <div><dt>${t("resInputBill")}</dt><dd>${formatAmount(result.bill)}</dd></div>
+          <div><dt>${vatLabel}</dt><dd>${formatAmount(result.vatAmount)}</dd></div>
+          <div><dt>${taxLabel}</dt><dd>${formatAmount(result.taxAmount)}</dd></div>
         </dl>
       `;
 
       refs.deductionPrimary.innerHTML = `
-        <dl class="space-y-2 text-sm text-slate-700">
-          <div class="flex items-center justify-between gap-3"><dt>${t("resTotalDeduction")}</dt><dd class="font-semibold text-slate-900">${formatAmount(result.totalDeduction)}</dd></div>
-          <div class="flex items-center justify-between gap-3"><dt>${t("resPayable")}</dt><dd class="font-semibold text-slate-900">${formatAmount(result.payableAmount)}</dd></div>
-          ${result.categoryName ? `<div class="flex items-center justify-between gap-3"><dt>${t("resCategory")}</dt><dd class="font-semibold text-slate-900">${result.categoryName}</dd></div>` : ""}
-          <div class="flex items-center justify-between gap-3"><dt>${t("resCalculatedAt")}</dt><dd class="text-right font-semibold text-slate-900">${formatDateTime(result.calculatedAt)}</dd></div>
-          <div class="border-t border-slate-200 pt-2 text-xs text-slate-500">${t("localOnlyNote")}</div>
+        <div class="amount-hero">
+          <span class="amount-hero-label">${t("resPayable")}</span>
+          <span class="amount-hero-value">${formatAmount(result.payableAmount)}</span>
+        </div>
+        <dl class="stat-list">
+          <div><dt>${t("resTotalDeduction")}</dt><dd>${formatAmount(result.totalDeduction)}</dd></div>
+          ${result.categoryName ? `<div><dt>${t("resCategory")}</dt><dd>${result.categoryName}</dd></div>` : ""}
+          <div><dt>${t("resCalculatedAt")}</dt><dd>${formatDateTime(result.calculatedAt)}</dd></div>
         </dl>
+        <p class="note-line">${t("localOnlyNote")}</p>
       `;
     }
 
@@ -1170,67 +1935,47 @@
       const result = computeIncomeTax();
 
       if (!result) {
-        refs.itResult.innerHTML = `<p class="text-sm text-slate-500">${t("itPlaceholder")}</p>`;
+        refs.itResult.innerHTML = `<p class="empty-note">${t("itPlaceholder")}</p>`;
         return;
       }
 
       const thresholdRow = `
-        <div class="flex items-center justify-between gap-3">
-          <dt>${t("itThreshold")}</dt>
-          <dd class="font-semibold text-slate-900">${formatAmount(result.threshold)}</dd>
-        </div>`;
+        <div><dt>${t("itThreshold")}</dt><dd>${formatAmount(result.threshold)}</dd></div>`;
 
       if (result.noTax) {
         refs.itResult.innerHTML = `
-          <dl class="space-y-2 text-sm text-slate-700">${thresholdRow}</dl>
-          <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-800">${t("itNoTax")}</div>
+          <dl class="stat-list">${thresholdRow}</dl>
+          <div class="ok-note">${t("itNoTax")}</div>
         `;
         return;
       }
 
       const slabRows = result.slabs.map((slab) => `
-        <div class="flex items-center justify-between gap-3">
-          <dt>${t("itSlabNext")} ${formatAmount(slab.portion)} × ${formatRate(slab.rate)}%</dt>
-          <dd class="font-semibold text-slate-900">${formatAmount(slab.tax)}</dd>
-        </div>`).join("");
+        <div><dt>${t("itSlabNext")} ${formatAmount(slab.portion)} × ${formatRate(slab.rate)}%</dt><dd>${formatAmount(slab.tax)}</dd></div>`).join("");
 
       const minTaxRow = result.minTaxApplied ? `
-        <div class="flex items-center justify-between gap-3">
-          <dt>${t("itMinTax")}<span class="block text-[11px] font-normal text-slate-500">${t("itMinTaxNote")}</span></dt>
-          <dd class="font-semibold text-slate-900">${formatAmount(result.minTax)}</dd>
-        </div>` : "";
+        <div><dt>${t("itMinTax")}<span class="sub-note">${t("itMinTaxNote")}</span></dt><dd>${formatAmount(result.minTax)}</dd></div>` : "";
 
       const filingRow = result.filingAdjustment !== 0 ? `
-        <div class="flex items-center justify-between gap-3">
-          <dt>${t("itFilingAdjust")}</dt>
-          <dd class="font-semibold ${result.filingAdjustment < 0 ? "text-emerald-700" : "text-rose-700"}">${result.filingAdjustment < 0 ? "−" : "+"}${formatAmount(Math.abs(result.filingAdjustment))}</dd>
-        </div>` : "";
+        <div><dt>${t("itFilingAdjust")}</dt><dd class="${result.filingAdjustment < 0 ? "neg" : "pos"}">${result.filingAdjustment < 0 ? "−" : "+"}${formatAmount(Math.abs(result.filingAdjustment))}</dd></div>` : "";
 
       refs.itResult.innerHTML = `
-        <dl class="space-y-2 text-sm text-slate-700">${thresholdRow}</dl>
-        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">${t("itSlabs")}</p>
-          <dl class="mt-2 space-y-1.5 text-sm text-slate-700">${slabRows}</dl>
+        <dl class="stat-list">${thresholdRow}</dl>
+        <div class="slab-box">
+          <p class="stat-title">${t("itSlabs")}</p>
+          <dl class="stat-list tight">${slabRows}</dl>
         </div>
-        <dl class="space-y-2 text-sm text-slate-700">
-          <div class="flex items-center justify-between gap-3">
-            <dt>${t("itGrossTax")}</dt>
-            <dd class="font-semibold text-slate-900">${formatAmount(result.grossTax)}</dd>
-          </div>
-          <div class="flex items-center justify-between gap-3">
-            <dt>${t("itRebate")}<span class="block text-[11px] font-normal text-slate-500">${t("itRebateNote")}</span></dt>
-            <dd class="font-semibold text-emerald-700">−${formatAmount(result.rebate)}</dd>
-          </div>
+        <dl class="stat-list">
+          <div><dt>${t("itGrossTax")}</dt><dd>${formatAmount(result.grossTax)}</dd></div>
+          <div><dt>${t("itRebate")}<span class="sub-note">${t("itRebateNote")}</span></dt><dd class="neg">−${formatAmount(result.rebate)}</dd></div>
           ${minTaxRow}
           ${filingRow}
         </dl>
-        <div class="rounded-2xl bg-brand-50 p-4">
-          <div class="flex items-center justify-between gap-3">
-            <p class="text-sm font-semibold uppercase tracking-[0.16em] text-brand-700">${t("itPayable")}</p>
-            <p class="text-2xl font-bold text-brand-900">${formatAmount(result.payable)}</p>
-          </div>
-          <p class="mt-1 text-right text-xs text-brand-700">${t("itEffective")}: ${formatRate(result.effectiveRate)}%</p>
+        <div class="amount-hero" style="margin-top: 14px;">
+          <span class="amount-hero-label">${t("itPayable")}</span>
+          <span class="amount-hero-value">${formatAmount(result.payable)}</span>
         </div>
+        <p class="note-line right">${t("itEffective")}: ${formatRate(result.effectiveRate)}%</p>
       `;
     }
 
@@ -1449,10 +2194,10 @@
   <meta charset="UTF-8" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <title>${t("pdfDocTitle")}</title>
   <style>
-    body { font-family: "Noto Serif Bengali", serif; margin: 24px; color: #0f172a; background: #f8fafc; }
+    body { font-family: "Hind Siliguri", serif; margin: 24px; color: #0f172a; background: #f8fafc; }
     .sheet { max-width: 900px; margin: 0 auto; background: #fff; border: 1px solid #dbe3ea; border-radius: 12px; padding: 20px; }
     .header { border-bottom: 2px solid #334528; padding-bottom: 12px; margin-bottom: 14px; }
     .title { font-size: 24px; margin: 0; color: #1f2919; }
@@ -1579,7 +2324,7 @@
       refs.historyNextBtn.classList.toggle("opacity-50", refs.historyNextBtn.disabled);
 
       if (totalRecords === 0) {
-        refs.historyList.innerHTML = `<div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-sm text-slate-500">${t("historyEmpty")}</div>`;
+        refs.historyList.innerHTML = `<div class="empty-boxed"><p class="empty-note">${t("historyEmpty")}</p></div>`;
         renderInsightPanel();
         return;
       }
@@ -1591,22 +2336,22 @@
       refs.historyList.innerHTML = rows.map((row, offset) => {
         const absoluteIndex = start + offset;
         const categoryLine = row.categoryName
-          ? `<p class="text-xs text-slate-500">${t("resCategory")}: ${row.categoryName}</p>`
-          : "";
+          ? `<span class="hist-category">${t("resCategory")}: ${row.categoryName}</span>`
+          : "<span></span>";
 
         return `
-          <article class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
-            <div class="flex items-center justify-between gap-3 text-xs uppercase tracking-[0.2em] text-slate-500">
+          <article class="hist-row">
+            <div class="hist-meta">
               <span>${t("historyRecordMode")}: ${t(`${row.mode}Mode`)}</span>
               <span>${t("historyRecordTime")}: ${formatDateTime(row.calculatedAt)}</span>
             </div>
-            <div class="mt-3 grid gap-2 text-sm text-slate-700 sm:grid-cols-2">
-              <p>${t("resInputBill")}: <span class="font-semibold text-slate-900">${formatAmount(row.bill)}</span></p>
-              <p>${t("historyRecordDeduction")}: <span class="font-semibold text-slate-900">${formatAmount(row.totalDeduction)}</span></p>
-              <p>${t("historyRecordPayable")}: <span class="font-semibold text-slate-900">${formatAmount(row.payableAmount)}</span></p>
+            <div class="hist-grid">
+              <span>${t("resInputBill")}: <strong>${formatAmount(row.bill)}</strong></span>
+              <span>${t("historyRecordDeduction")}: <strong>${formatAmount(row.totalDeduction)}</strong></span>
+              <span>${t("historyRecordPayable")}: <strong>${formatAmount(row.payableAmount)}</strong></span>
             </div>
-            <div class="mt-2 flex items-center justify-between gap-3">${categoryLine}
-              <button type="button" class="history-open-btn rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100" data-index="${absoluteIndex}">${t("openResult")}</button>
+            <div class="hist-foot">${categoryLine}
+              <button type="button" class="btn btn-soft btn-xs history-open-btn" data-index="${absoluteIndex}">${t("openResult")}</button>
             </div>
           </article>
         `;

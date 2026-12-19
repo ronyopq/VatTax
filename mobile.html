@@ -8,29 +8,29 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --theme-500: #5f7f45;
-      --theme-700: #334528;
-      --bg-top: #faf7ef;
-      --bg-bottom: #f3f7f1;
+      --theme-500: #0f7a5c;
+      --theme-700: #0b5c45;
+      --bg-top: #f4f8f5;
+      --bg-bottom: #eef4f0;
     }
     body.theme-vendor {
-      --theme-500: #2563eb;
-      --theme-700: #1d4ed8;
-      --bg-top: #f2f7ff;
-      --bg-bottom: #eaf2ff;
+      --theme-500: #b45309;
+      --theme-700: #92400e;
+      --bg-top: #fdf8ef;
+      --bg-bottom: #faf2e4;
     }
     body.theme-category {
-      --theme-500: #db2777;
-      --theme-700: #be185d;
-      --bg-top: #fff5fb;
-      --bg-bottom: #fff0f8;
+      --theme-500: #0f7a5c;
+      --theme-700: #0b5c45;
+      --bg-top: #f1f9f5;
+      --bg-bottom: #eaf5f0;
     }
     body {
-      font-family: "Noto Serif Bengali", serif;
+      font-family: "Hind Siliguri", sans-serif;
       background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
       color: #0f172a;
       -webkit-tap-highlight-color: transparent;
@@ -50,7 +50,7 @@
     .field:focus {
       outline: none;
       border-color: var(--theme-500);
-      box-shadow: 0 0 0 3px rgba(95, 127, 69, 0.12);
+      box-shadow: 0 0 0 3px rgba(15, 122, 92, 0.14);
     }
     .mode-btn {
       min-height: 44px;
@@ -68,10 +68,12 @@
     }
     .primary-btn {
       min-height: 44px;
-      background: var(--theme-700);
+      background: linear-gradient(135deg, var(--theme-500), var(--theme-700));
       color: #fff;
       border: none;
+      border-radius: 14px;
       font-weight: 700;
+      box-shadow: 0 12px 24px -14px var(--theme-700);
     }
     .secondary-btn {
       min-height: 44px;
